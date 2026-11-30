@@ -2,6 +2,7 @@
   $title = "ハロプロ ファンクラブツアーまとめ";
   $description = "ハロー！プロジェクトのファンクラブツアー（バスツアー）を新しい順に一覧にまとめました。日程・参加メンバー・ライブ・ファンクラブや旅行会社のお知らせ・セットリストを1枚のカードで確認できます。";
   $jsonld_type = "Dataset";
+  $about = ["name" => "ハロー!プロジェクト", "type" => "Organization"];
   include $_SERVER['DOCUMENT_ROOT'] . '/common/header.php';
 ?>
 
