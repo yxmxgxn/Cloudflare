@@ -1,5 +1,5 @@
 <?php
-  $title = "ハロプロ SNS一覧";
+  $title = "ハロプロ・OG プロフィール・SNS一覧";
   $description = "ハロー！プロジェクトの現役メンバー・OGの公式SNS（X・Instagram・YouTube・TikTok・Threads・アメブロほか）を一覧でまとめました。名前・読み仮名での検索、所属・SNSごとの絞り込みができます。";
   $jsonld_type = "Dataset";
   $about = ["name" => "ハロー!プロジェクト", "type" => "Organization"];
@@ -153,7 +153,7 @@
 </style>
 
 <main>
-  <h1>ハロプロ SNS一覧</h1>
+  <h1>ハロプロ・OG プロフィール・SNS一覧</h1>
   <p>ハロー！プロジェクトの現役メンバー・OGの公式プロフィール・SNSアカウント・アメブロ等を一覧でまとめました。</p>
   <p>人数が多いので、スクロールで探すより<strong>検索欄に名前を入れる</strong>のが早いです。</p>
   <p>所属・グループ（現役／OG問わず）・SNSの種類で絞り込めます。</p>
