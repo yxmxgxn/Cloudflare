@@ -44,7 +44,9 @@ def fetch_cast_master_groups() -> dict[str, list[str]]:
     if not rows:
         return {}
     header = rows[0]
-    id_idx = header.index("Cast_id")
+    # ID列は先頭列。見出しが「Cast_id」でなくなっても(シート上の打ち間違いなど)動くよう、
+    # 見出しが無ければ先頭列を使う
+    id_idx = header.index("Cast_id") if "Cast_id" in header else 0
     group_idx = header.index("Group")
     result: dict[str, list[str]] = {}
     for row in rows[1:]:
