@@ -5,7 +5,7 @@
 ?>
 
 <main>
-<h2>ハロプロメンバーカラー色空間配置</h2>
+<h2 class="hls-title">ハロプロメンバーカラー色空間配置</h2>
 
 <div class="filters" id="filters"></div>
 

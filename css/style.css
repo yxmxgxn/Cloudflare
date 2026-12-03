@@ -341,7 +341,7 @@ main {
   border: 1px solid #ccc;
   cursor: pointer;
   line-height: 1;
-  margin: 2px;
+  width: 100%;
   white-space: nowrap;
 }
 
@@ -743,11 +743,17 @@ main {
 
 /*ハロプロメンバーメンバーカラー色空間配置
 -------------------------------------*/
+.hls-title {
+  white-space: nowrap;
+  font-size: min(24px, calc((100vw - 40px) / 16.5));
+}
+
 .filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
-  justify-content: flex-start;
+  width: 320px;
+  max-width: 100%;
   margin: 0 0 12px;
 }
 
