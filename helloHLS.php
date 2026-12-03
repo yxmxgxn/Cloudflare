@@ -300,15 +300,11 @@ function updatePanel() {
   const code8 = `#$${m.r8}${m.g8}${m.b8}`;
   const plotted = getPlotted();
   const sameHex = plotted.filter(p=>p.hex===m.hex);
-  const names = sameHex.map(p=>p.name).join('、');
-  const groups = sameHex.map(p=>p.group).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
-  const colorName = sameHex.map(p=>p.color).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
+  const names = sameHex.map(p=>`<div>${p.name}（${p.color}）</div>`).join('');
   panel.innerHTML=`
     <div class="info-swatch" style="background:${m.hex}"></div>
     <div class="info-text">
       <div class="info-name" style="font-size:${sameHex.length>2?'12px':'14px'}">${names}</div>
-      <div class="info-group">${groups}</div>
-      <div class="info-color-name">${colorName}</div>
       <div class="info-codes">
         <div class="info-code">HEX <span>${m.hex}</span></div>
         <div class="info-code">8RGB <span>${code8}</span></div>
