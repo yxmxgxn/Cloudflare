@@ -342,6 +342,7 @@ main {
   cursor: pointer;
   line-height: 1;
   margin: 2px;
+  white-space: nowrap;
 }
 
 /*今日のボカロ
@@ -746,15 +747,14 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  justify-content: center;
-  max-width: 360px;
-  margin: 0 auto 12px;
+  justify-content: flex-start;
+  margin: 0 0 12px;
 }
 
 .filter-btn:hover { border-color: #999; }
 .filter-btn.active { background: #111; color: #fff; border-color: #111; }
 
-.wheel-wrap { position: relative; width: 320px; height: 320px; margin: 0 auto; }
+.wheel-wrap { position: relative; width: 320px; height: 320px; margin: 0; }
   canvas { display: block; cursor: crosshair; }
 
 .info-panel {
@@ -762,7 +762,7 @@ main {
   max-width: 320px;
   min-height: 72px;
   box-sizing: border-box;
-  margin: 12px auto 0;
+  margin: 12px 0 0;
   border: 1px solid #ddd;
   border-radius: 6px;
   padding: 12px 14px;
