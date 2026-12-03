@@ -299,22 +299,27 @@ function updatePanel() {
     return;
   }
   const m = selected;
-  const code8 = `#$${m.r8}${m.g8}${m.b8}`;
-  const plotted = getPlotted();
-  const sameHex = plotted.filter(p=>p.hex===m.hex)
-    .sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group));
-  const names = sameHex.map(p=>`<div>${p.name}（${p.color}）</div>`).join('');
-  panel.innerHTML=`
-    <div class="info-swatch" style="background:${m.hex}"></div>
-    <div class="info-text">
-      <div class="info-name" style="font-size:${sameHex.length>2?'12px':'14px'}">${names}</div>
-      <div class="info-codes">
-        <div class="info-code">HEX <span>${m.hex}</span></div>
-        <div class="info-code">8RGB <span>${code8}</span></div>
-        <div class="info-code">HSL <span>${m.s===0?`— , — , ${m.l}%`:`${m.h}° , ${m.s}% , ${m.l}%`}</span></div>
+  const order = p => groups.indexOf(p.group);
+  // 同じ位置に重なっているメンバー（HEXが違っても位置が同じなら一緒に出す）
+  const samePos = getPlotted().filter(p=>p.px===m.px && p.py===m.py).sort((a,b)=>order(a)-order(b));
+  const hexes = [...new Set(samePos.map(p=>p.hex))];
+  panel.innerHTML = hexes.map(hex=>{
+    const list = samePos.filter(p=>p.hex===hex);
+    const r = list[0];
+    const names = list.map(p=>`<div>${p.name}（${p.color}）</div>`).join('');
+    return `
+    <div class="info-block">
+      <div class="info-swatch" style="background:${hex}"></div>
+      <div class="info-text">
+        <div class="info-name" style="font-size:${list.length>2?'12px':'14px'}">${names}</div>
+        <div class="info-codes">
+          <div class="info-code">HEX <span>${hex}</span></div>
+          <div class="info-code">8RGB <span>#$${r.r8}${r.g8}${r.b8}</span></div>
+          <div class="info-code">HSL <span>${r.s===0?`— , — , ${r.l}%`:`${r.h}° , ${r.s}% , ${r.l}%`}</span></div>
+        </div>
       </div>
-    </div>
-  `;
+    </div>`;
+  }).join('');
 }
 
 // フィルターボタン生成
