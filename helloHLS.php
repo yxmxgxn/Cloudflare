@@ -51,7 +51,7 @@ const members = [
   {name:"大坪茉乃",group:"BEYOOOOONDS",color:"ライトグリーン",hex:"#d0df00"},
   {name:"小林萌花",group:"BEYOOOOONDS",color:"グリーン",hex:"#007749"},
   {name:"小野瑞歩",group:"つばきファクトリー",color:"エメラルドグリーン",hex:"#00b2a9"},
-  {name:"川名凜",group:"アンジュルム",color:"グリーン",hex:"#00B140"},
+  {name:"川名凜",group:"アンジュルム",color:"グリーン",hex:"#007749"},
   {name:"林仁愛",group:"Juice=Juice",color:"ブライトグリーン",hex:"#00B140"},
   {name:"土居楓奏",group:"つばきファクトリー",color:"ブライトグリーン",hex:"#00B140"},
   {name:"島川波菜",group:"ロージークロニクル",color:"ブライトグリーン",hex:"#00B140"},
@@ -91,7 +91,6 @@ const members = [
   {name:"川嶋美楓",group:"Juice=Juice",color:"ピュアレッド",hex:"#e70033"},
   {name:"吉田姫杷",group:"ロージークロニクル",color:"ピュアレッド",hex:"#e70033"},
   {name:"杉山結菜",group:"BEYOOOOONDS",color:"レッド",hex:"#e70033"},
-  {name:"牧野真莉愛",group:"モーニング娘。'26",color:"ピンク",hex:"#F57EB6"},
   {name:"為永幸音",group:"アンジュルム",color:"ピンク",hex:"#F57EB6"},
   {name:"工藤由愛",group:"Juice=Juice",color:"ピンク",hex:"#F57EB6"},
   {name:"岡村美波",group:"BEYOOOOONDS",color:"ピンク",hex:"#F57EB6"},
@@ -100,6 +99,8 @@ const members = [
   {name:"村田結生",group:"つばきファクトリー",color:"ライトピンク",hex:"#f2d4d7"},
   {name:"秋山眞緒",group:"つばきファクトリー",color:"ライトレッド",hex:"#e70033"},
 ];
+// 同じ色は大文字・小文字の違いを無視して同一扱いにする
+members.forEach(m => { m.hex = m.hex.toLowerCase(); });
 
 const groups = ["全体", "モーニング娘。'26", "アンジュルム", "Juice=Juice", "つばきファクトリー", "OCHA NORMA", "BEYOOOOONDS", "ロージークロニクル"];
 let currentGroup = "全体";
