@@ -136,7 +136,7 @@ function rgbToHsl(r,g,b) {
 }
 
 function rgbTo8rgb(r,g,b) {
-  const f = v => v===0?0:v===255?7:Math.round(v*7/255);
+  const f = v => Math.floor(v/32);
   return [f(r),f(g),f(b)];
 }
 
