@@ -18,6 +18,11 @@
   python Python/crawl_wayback_interviews.py all --out C:/tmp/wb_interviews
   python Python/crawl_wayback_interviews.py fetch --out C:/tmp/wb_interviews --limit 20   # お試し
   python Python/crawl_wayback_interviews.py fetch --out ... --retry-errors               # 失敗分だけ再取得
+  python Python/crawl_wayback_interviews.py fetch --out ... --site hustlepress --slug-regex interview --interval 10
+                                                       # URLに interview を含むものだけ(hustlepressは約760件)
+
+注意: Wayback は連続アクセスに429を返す(IP単位の制限)。--interval を広げるのが唯一の対策。
+      再取得(--retry-errors)した分は pages.jsonl に追記されるので、同じURLは後の行が有効。
 
 pages.jsonl の1行:
   {url, ts, snapshot, title, og_title, description, published, tags[], text,
@@ -178,7 +183,7 @@ def cmd_list(out: Path, _args) -> int:
                 if not t["keep"].search(path):
                     continue
             else:
-                if (path in ("", "/") or HUSTLE_SKIP.search(path)
+                if (path in ("", "/") or HUSTLE_SKIP.search(path) or path.endswith("/embed/")
                         or urllib.parse.urlsplit(url).query):
                     continue
             key = norm_key(url)
@@ -232,7 +237,7 @@ def strip_tags(html: str) -> str:
 def extract_logirl(html: str) -> dict | None:
     """LoGiRL は AngularJS 描画後のDOMが保存されている。trafilatura だとサイドバーしか
     取れないので専用に抜く。構造: article-detail-date(日付) → -title → タグ → -body → -sns/-related"""
-    h = re.sub(r"(?is)<(script|style).*?</>", " ", html)  # CSSの 'article-detail-body' に釣られない
+    h = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", html)  # CSSの 'article-detail-body' に釣られない
     i = h.find('class="article-detail-body')
     if i < 0:
         return None
@@ -244,7 +249,7 @@ def extract_logirl(html: str) -> dict | None:
     start = h.find(">", i) + 1                 # class="..." の属性の途中から始めない
     text = strip_tags(h[start:body_end])
     tags = []
-    for m in re.finditer(r'tag-item-text[^>]*>(.*?)</span>', h[body_end:end], re.S):
+    for m in re.finditer(r"tag-item-text[^>]*>(.*?)</span>", h[body_end:end], re.S):
         t = strip_tags(m.group(1))
         if t and t not in tags:
             tags.append(t)
@@ -254,6 +259,21 @@ def extract_logirl(html: str) -> dict | None:
     published = (f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
                  + (f" {m.group(4)}" if m.group(4) else "")) if m else ""
     return {"published": published, "tags": tags, "text": text}
+
+
+def extract_hustlepress(html: str) -> dict | None:
+    """hustlepress は WordPress。タグは無く、カテゴリが本文要素のクラスに付く
+    (例: class="... hentry category-interview")。日付は span.meta_date の「2016年 10月 29日」。"""
+    m = re.search(r'<[^>]+class="[^"]*\bhentry\b[^"]*"', html)
+    tags: list[str] = []
+    if m:
+        for slug in re.findall(r"\b(?:category|tag)-([\w%\-]+)", m.group(0)):
+            name = urllib.parse.unquote(slug)
+            if name not in tags:
+                tags.append(name)
+    d = re.search(r'class="meta_date"[^>]*>\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日', html)
+    published = f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}" if d else ""
+    return {"tags": tags, "published": published}
 
 
 def extract(html: str, site: str = "") -> dict:
@@ -291,6 +311,12 @@ def extract(html: str, site: str = "") -> dict:
         "tags": tags,
         "text": text,
     }
+    if site == "hustlepress":
+        hp = extract_hustlepress(html) or {}
+        if hp.get("tags"):
+            rec["tags"] = hp["tags"]
+        if hp.get("published"):
+            rec["published"] = hp["published"]
     if site == "logirl":
         rec.update(extract_logirl(html) or {"text": ""})
         # 描画前のスナップショットは本文が空 → og:description(冒頭のみ)で代用し thin を立てる
@@ -319,6 +345,93 @@ def fetch_one(item: dict, limiter: RateLimiter, timeout: float) -> dict:
     return rec
 
 
+# ---------------------------------------------------------------- alts(別スナップショットを試す)
+def is_excluded(url: str) -> bool:
+    """取得対象から外すURL。/embed/ は埋め込み用プレビューで本文が無く、元記事と重複する。"""
+    return urllib.parse.urlsplit(url).path.endswith("/embed/")
+
+
+def _score(r: dict) -> tuple:
+    return (0 if r.get("error") else 1, len(r.get("text", "")))
+
+
+def best_by_url(path: Path) -> dict[str, dict]:
+    """URLごとに一番良い行を採用する(成功 > 本文が長い)。複数スナップショットを試したときの選び方。"""
+    best: dict[str, dict] = {}
+    if not path.exists():
+        return best
+    for l in path.read_text(encoding="utf-8").splitlines():
+        if not l.strip():
+            continue
+        r = json.loads(l)
+        cur = best.get(r["url"])
+        if cur is None or _score(r) > _score(cur):
+            best[r["url"]] = r
+    return best
+
+
+def cmd_alts(out: Path, args) -> int:
+    """本文が取れなかった(薄い・エラー)URLについて、Wayback に残っている別スナップショットを試す。
+    既に試した時点は飛ばす。本文が取れたら次のURLへ。"""
+    global LIMITER
+    pages_path = out / "pages.jsonl"
+    best = best_by_url(pages_path)
+    tried: dict[str, set[str]] = {}
+    for l in pages_path.read_text(encoding="utf-8").splitlines():
+        if l.strip():
+            r = json.loads(l)
+            if not r.get("error"):  # エラーだった時点は再試行の対象
+                tried.setdefault(r["url"], set()).add(r["ts"])
+
+    rx = re.compile(args.slug_regex, re.I) if args.slug_regex else None
+    targets = []
+    for url, r in best.items():
+        if is_excluded(url):
+            continue
+        if args.site and r["site"] != args.site:
+            continue
+        if rx and not rx.search(urllib.parse.unquote(urllib.parse.urlsplit(url).path)):
+            continue
+        if r.get("error") or len(r.get("text", "")) < 300:
+            targets.append(url)
+    print(f"[alts] 対象{len(targets)}件 (間隔{args.interval}s, 1URLあたり最大{args.max_snaps}スナップショット)", flush=True)
+
+    LIMITER = RateLimiter(args.interval)
+    limiter = LIMITER
+    got_n = 0
+    with pages_path.open("a", encoding="utf-8") as f:
+        for n, url in enumerate(targets, 1):
+            site = best[url]["site"]
+            p = urllib.parse.urlsplit(url)
+            key = f"{p.netloc}{p.path}"  # スキーム無しで問い合わせ、http/https 両方を拾う
+            q = urllib.parse.urlencode([
+                ("url", key), ("matchType", "exact"), ("output", "json"),
+                ("fl", "timestamp,original,statuscode,mimetype,length"),
+                ("filter", "statuscode:200"), ("filter", "mimetype:text/html"),
+            ])
+            try:
+                snaps = json.loads(http_get(f"{CDX}?{q}", timeout=120, retries=4, backoff=15))[1:]
+            except Exception as e:  # noqa: BLE001
+                print(f"[alts] {n}/{len(targets)} CDX失敗 {type(e).__name__}: {url[-50:]}", flush=True)
+                continue
+            cand = [s for s in snaps if s[0] not in tried.get(url, set())]
+            cand.sort(key=lambda s: -int(s[4] or 0))  # 大きい順
+            cand = cand[: args.max_snaps]
+            got = False
+            for ts, _orig, _sc, _mt, _ln in cand:
+                rec = fetch_one({"site": site, "url": url, "ts": ts}, limiter, args.timeout)
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.flush()
+                if not rec["error"] and len(rec["text"]) >= 300:
+                    got = True
+                    break
+            got_n += got
+            print(f"[alts] {n}/{len(targets)} {'本文取得' if got else '取れず'} "
+                  f"(候補{len(cand)}件) {url[-45:]}", flush=True)
+    print(f"[alts] 完了: 本文を新たに取れたURL {got_n}件 / 対象 {len(targets)}件", flush=True)
+    return 0
+
+
 def cmd_fetch(out: Path, args) -> int:
     urls_path = out / "urls.jsonl"
     if not urls_path.exists():
@@ -327,6 +440,11 @@ def cmd_fetch(out: Path, args) -> int:
     items = [json.loads(l) for l in urls_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     if args.site:
         items = [i for i in items if i["site"] == args.site]
+    items = [i for i in items if not is_excluded(i["url"])]
+
+    if args.slug_regex:  # URLのパス(デコード後)で絞る。例: interview
+        rx = re.compile(args.slug_regex, re.I)
+        items = [i for i in items if rx.search(urllib.parse.unquote(urllib.parse.urlsplit(i["url"]).path))]
 
     pages_path = out / "pages.jsonl"
     done_ok: set[str] = set()
@@ -337,7 +455,10 @@ def cmd_fetch(out: Path, args) -> int:
                 continue
             r = json.loads(l)
             (done_err if r.get("error") else done_ok).add(r["url"])
-    skip = done_ok if args.retry_errors else (done_ok | done_err)
+    if args.refetch:  # 取得済みも含めて全部取り直す(抽出ロジックを変えたときに使う。後の行が有効)
+        skip: set[str] = set()
+    else:
+        skip = done_ok if args.retry_errors else (done_ok | done_err)
     todo = [i for i in items if i["url"] not in skip]
     if args.limit:
         todo = todo[: args.limit]
@@ -369,14 +490,17 @@ def main() -> int:
     for st in (sys.stdout, sys.stderr):  # Windowsコンソール(cp932)でも日本語ログを文字化けさせない
         st.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("cmd", choices=["list", "fetch", "all"])
+    ap.add_argument("cmd", choices=["list", "fetch", "all", "alts"])
+    ap.add_argument("--max-snaps", type=int, default=6, help="alts: 1URLあたり試す最大スナップショット数")
     ap.add_argument("--out", required=True, help="出力ディレクトリ(リポジトリの外)")
     ap.add_argument("--site", choices=[t["name"] for t in TARGETS], help="fetch対象を片方に絞る")
+    ap.add_argument("--slug-regex", help="fetch対象をURLパスの正規表現で絞る(例: 'interview|talk')")
     ap.add_argument("--limit", type=int, default=0, help="fetchの最大件数(お試し用)")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--interval", type=float, default=5.0, help="全体のリクエスト最小間隔(秒)")
     ap.add_argument("--timeout", type=float, default=45.0)
     ap.add_argument("--retry-errors", action="store_true", help="前回失敗したURLも再取得")
+    ap.add_argument("--refetch", action="store_true", help="取得済みも含めて全件取り直す(抽出を直したとき)")
     args = ap.parse_args()
 
     out = Path(args.out).resolve()
@@ -389,6 +513,8 @@ def main() -> int:
         rc = cmd_list(out, args)
         if rc:
             return rc
+    if args.cmd == "alts":
+        return cmd_alts(out, args)
     if args.cmd in ("fetch", "all"):
         return cmd_fetch(out, args)
     return 0
