@@ -18,10 +18,13 @@
 </div>
 
 <div class="footer">
-ハロプロメンバーのメンバーカラーをHLS色空間に配置しました<br>
-Lは無視して・HS円環上にプロットしました<br>
-各グループをクリックするとそのグループだけがフィルタされます<br>
-#$記述は私が別の文脈で提案したものです（<a href="https://note.com/yxmxgxn/n/n5b084dc0d700" target="_blank">Note</a>）</div>
+ハロプロメンバーのメンバーカラーを、HLS色空間に配置しました<br>
+円の角度が色相（H）、中心からの距離が彩度（S）です<br>
+明るさ（L）は無視しているので、同じ色のメンバーは同じ位置に重なります<br>
+ドットをクリックすると、その色のメンバーが出ます<br>
+グループのボタンで、そのグループのメンバーだけに絞れます<br>
+HEXは大文字に揃えました<br>
+8RGBコードの #$ は、RGBを各0〜7の3桁にした私の記法です（<a href="https://note.com/yxmxgxn/n/n5b084dc0d700" target="_blank">Note</a>）</div>
 
 <script>
 const members = [
