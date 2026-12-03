@@ -299,7 +299,8 @@ function updatePanel() {
   const m = selected;
   const code8 = `#$${m.r8}${m.g8}${m.b8}`;
   const plotted = getPlotted();
-  const sameHex = plotted.filter(p=>p.hex===m.hex);
+  const sameHex = plotted.filter(p=>p.hex===m.hex)
+    .sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group));
   const names = sameHex.map(p=>`<div>${p.name}（${p.color}）</div>`).join('');
   panel.innerHTML=`
     <div class="info-swatch" style="background:${m.hex}"></div>
