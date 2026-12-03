@@ -44,14 +44,20 @@ def fetch_cast_master_groups() -> dict[str, list[str]]:
     if not rows:
         return {}
     header = rows[0]
-    id_idx = header.index("Cast_id")
+    # ID列は先頭列。見出しが「Cast_id」でなくなっても(シート上の打ち間違いなど)動くよう、
+    # 見出しが無ければ先頭列を使う
+    id_idx = header.index("Cast_id") if "Cast_id" in header else 0
     group_idx = header.index("Group")
+    # Group, Group2, Group3... と続く列だけを使う(その右の filmarks_id・Notes などは含めない)
+    group_end = group_idx + 1
+    while group_end < len(header) and re.match(r"^Group\d*$", header[group_end].strip()):
+        group_end += 1
     result: dict[str, list[str]] = {}
     for row in rows[1:]:
         if len(row) <= id_idx or not row[id_idx].strip():
             continue
         groups = [
-            v.strip() for v in row[group_idx:]
+            v.strip() for v in row[group_idx:group_end]
             if v.strip() and not re.match(r"^\d+行$", v.strip())  # シート上のメモを除外
         ]
         if groups:
