@@ -17,14 +17,17 @@
   <span class="info-empty">メンバーのドットをクリック</span>
 </div>
 
-<div class="footer">
-ハロプロメンバーのメンバーカラーを、HLS色空間に配置しました<br>
-円の角度が色相（H）、中心からの距離が彩度（S）です<br>
-明るさ（L）は無視しているので、同じ色のメンバーは同じ位置に重なります<br>
-ドットをクリックすると、その色のメンバーが出ます<br>
-グループのボタンで、そのグループのメンバーだけに絞れます<br>
-HEXは大文字に揃えました<br>
-8RGBコードの #$ は、RGBを各0〜7の3桁にした私の記法です（<a href="https://note.com/yxmxgxn/n/n5b084dc0d700" target="_blank">Note</a>）</div>
+<div class="footer hls-footer">
+ハロプロメンバーのメンバーカラーを、HLS色空間に配置しました
+<ul class="hls-notes">
+<li>円の角度が色相（H）、中心からの距離が彩度（S）です。</li>
+<li>明るさ（L）は無視しているので、同じ色のメンバーは同じ位置に重なります。</li>
+<li>ドットをクリックすると、その色のメンバーが出ます。</li>
+<li>グループのボタンで、そのグループのメンバーだけに絞れます。</li>
+<li>HEXは大文字に揃えました。</li>
+<li>8RGBコードの #$ は、RGBを各0〜7の3桁にした私の記法です（<a href="https://note.com/yxmxgxn/n/n5b084dc0d700" target="_blank">Note</a>）。</li>
+</ul>
+</div>
 
 <script>
 const members = [
@@ -279,8 +282,10 @@ let selected = null;
 
 canvas.addEventListener('click', e => {
   const rect = canvas.getBoundingClientRect();
-  const mx = e.clientX-rect.left;
-  const my = e.clientY-rect.top;
+  // 表示サイズと描画サイズ（320）が違うとき（スマホで横幅いっぱいにしたとき）の補正
+  const k = canvas.width/rect.width;
+  const mx = (e.clientX-rect.left)*k;
+  const my = (e.clientY-rect.top)*k;
   const plotted = getPlotted();
   let closest=null, minDist=16;
   plotted.forEach(m => {
