@@ -107,7 +107,8 @@
     return out;
   }
 
-  // 名簿(data/kenshusei-members.json)の順。いまの研修生は公式サイトの並び、そのあと研修を終えた人(終えた順)。
+  // 名簿(data/kenshusei-members.json。Python/generate_kenshusei_members.py がシートから作る)の順。
+  // シートのID順(研修生になった年ごとに生年月日順)で、いまの研修生・研修を終えた人に分けて出す。
   // 名簿にない名前は、いまの研修生の最後に仮で足す
   function roster() {
     var count = {}, seen = {};
