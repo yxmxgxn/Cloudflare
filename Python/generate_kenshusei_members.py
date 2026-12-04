@@ -35,6 +35,9 @@ CSV_URL = (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "data" / "kenshusei-members.json"
 PROFILE = "https://helloproject.com/{dir}/{slug}/"
+BLOG = REPO_ROOT / "data" / "kenshusei-blog.json"
+DETAIL = "https://www.upfc.jp/helloproject/artist/trcontents_detail.php?@uid="
+SHEET = CSV_URL.split("/pub?")[0] + "/pubhtml"
 
 
 def fetch_csv(source: str) -> list[dict]:
@@ -47,9 +50,43 @@ def fetch_csv(source: str) -> list[dict]:
     return list(csv.DictReader(io.StringIO(content)))
 
 
+def write_report(path: Path, members: list[dict]) -> None:
+    """ブログ(data/kenshusei-blog.json)に、名簿にない名前・書いた人のない記事があれば書き出す。
+    日次更新がこれを Issue にする(新しい研修生が入った・名前の表記が変わった、に気づくため)"""
+    entries = json.loads(BLOG.read_text(encoding="utf-8")).get("entries", []) if BLOG.exists() else []
+    known = {m["name"] for m in members}
+    unknown: dict[str, list[dict]] = {}
+    nameless = []
+    for e in entries:   # 新しい順
+        if not e.get("name"):
+            nameless.append(e)
+        elif e["name"] not in known:
+            unknown.setdefault(e["name"], []).append(e)
+
+    lines = []
+    if unknown:
+        lines += ["## 名簿にない名前", "",
+                  "シートに足すと、ブログ目次のボタン・よみ・公式プロフィールが出ます。", "",
+                  "| 名前 | 件数 | 最初 | 最新の記事 |", "|---|---|---|---|"]
+        for n, es in unknown.items():
+            lines.append(f'| {n} | {len(es)} | {es[-1]["date"]} | [{es[0]["date"]}]({DETAIL}{es[0]["id"]}) |')
+        lines.append("")
+    if nameless:
+        lines += ["## 書いた人のない記事", "", "upfc.jp の一覧で名前が空でした。", ""]
+        lines += [f'- [{e["date"]}]({DETAIL}{e["id"]})' for e in nameless[:30]]
+        if len(nameless) > 30:
+            lines.append(f"- ほか {len(nameless) - 30}件")
+        lines.append("")
+    if lines:
+        lines += [f"名簿のシート: {SHEET}", ""]
+        warn(f"名簿にない名前 {len(unknown)}人・書いた人のない記事 {len(nameless)}件", title="研修生名簿")
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=CSV_URL)
+    ap.add_argument("--report", help="名簿にない名前・書いた人のない記事を Markdown で書き出す(無ければ空のファイル)")
     a = ap.parse_args()
 
     rows = [{k: (v or "").strip() for k, v in r.items() if k} for r in fetch_csv(a.csv)]
@@ -78,8 +115,11 @@ def main() -> int:
             "finish": r.get("finish", ""), "group": group,
         })
 
+    if a.report:
+        write_report(Path(a.report), members)
+
     # 1人1行(差分が読みやすいように)
-    text = '{"members":[\n' + ",\n".join(json.dumps(m, ensure_ascii=False) for m in members) + "\n]}\n"
+    text ='{"members":[\n' + ",\n".join(json.dumps(m, ensure_ascii=False) for m in members) + "\n]}\n"
     if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == text:
         print(f"変更なし({len(members)}人)")
         return 0

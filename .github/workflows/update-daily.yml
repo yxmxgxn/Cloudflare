@@ -12,6 +12,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      issues: write
     steps:
       - uses: actions/checkout@v5
 
@@ -49,7 +50,36 @@ jobs:
       # 研修生ブログ インデックスの名簿(スプレッドシートから。研修を終えた・加入した人もここで反映)
       - name: Update kenshusei members
         continue-on-error: true
-        run: python Python/generate_kenshusei_members.py
+        run: python Python/generate_kenshusei_members.py --report "${{ runner.temp }}/kenshusei_names.md"
+
+      # ブログに名簿にない名前・書いた人のない記事があれば Issue を1本だけ立てる(内容が変わったら更新、
+      # なくなったらクローズ)。新しい研修生が入った・名前の表記が変わったのに気づくため
+      - name: Kenshusei unknown names issue
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/kenshusei_names.md
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          LABEL=kenshusei-names
+          if [ ! -f "$REPORT" ]; then echo "名簿を作れなかったので確認しない"; exit 0; fi
+          gh label create "$LABEL" --color 8C6BB8 --description "研修生ブログの名簿にない名前" 2>/dev/null || true
+          ISSUE=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -s "$REPORT" ]; then
+            if [ -z "$ISSUE" ]; then
+              gh issue create --title "👤 研修生ブログ: 名簿にない名前があります" --label "$LABEL" --body-file "$REPORT"
+            elif [ "$(gh issue view "$ISSUE" --json body --jq .body)" != "$(cat "$REPORT")" ]; then
+              gh issue edit "$ISSUE" --body-file "$REPORT"
+              gh issue comment "$ISSUE" --body "🔁 名簿にない名前の一覧が変わったので更新しました（[実行ログ]($RUN_URL)）。"
+            else
+              echo "Issue #$ISSUE と内容が同じなので通知しない"
+            fi
+          elif [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body "✅ 名簿にない名前がなくなったのでクローズします（[実行ログ]($RUN_URL)）。"
+            gh issue close "$ISSUE"
+          else
+            echo "名簿にない名前なし"
+          fi
 
       - name: Commit & push if changed
         run: |
