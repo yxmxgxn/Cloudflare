@@ -185,15 +185,17 @@ $solo_sections = [
     ]],
   ],
   'その他' => [
+     ['title' => '天ノ弱', 'sub' => '原曲：164 ft.GUMI', 'videos' => [
+      ['id' => 'cwDuYOGUvVU', 'label' => '宮本佳林 Sweet Box 2026～Happy Valentine\'s Day!～「Sugar Drop」', 'note' => '2026/2/15 第一ホテル両国「清澄」'],
+    ]],
+    ['title' => '記憶の迷路', 'sub' => '原曲：High-King', 'videos' => [
+      ['id' => 'Er2hgHdj_3w', 'start' => 10, 'label' => '宮本佳林 5周年記念LIVE TOUR 2026', 'note' => '2026/10/31 柏PALOOZA'],
+    ]],
     ['title' => 'チョコレート魂', 'sub' => '原曲：松浦亜弥', 'videos' => [
       ['id' => 'EY9CEiUyI2g', 'start' => 1047, 'label' => '宮本佳林 Sweet Box 2026～Happy Valentine\'s Day!～「Pink Puff」', 'note' => '2026/2/15 第一ホテル両国「清澄」'],
     ]],
     ['title' => 'First Love', 'sub' => '原曲：宇多田ヒカル', 'videos' => [
       ['id' => 'rrfuqAZPaVQ', 'start' => 318, 'label' => 'Hello! Project 2020 Summer COVERS～The Ballad～', 'note' => '2020/8/3 中野サンプラザ'],
-    ]],
-    ['title' => '', 'videos' => [
-      ['id' => 'AnYLrehZnGg', 'label' => '宮本佳林「やっちまいな」歌唱動画 -YouTube Edit-'],
-      ['id' => 'cwDuYOGUvVU', 'label' => '宮本佳林 Sweet Box 2026～Happy Valentine\'s Day!～「Sugar Drop」', 'note' => '2026/2/15 第一ホテル両国「清澄」'],
     ]],
   ],
   'Hello! Project 2020 ～The Ballad～ Digest' => [

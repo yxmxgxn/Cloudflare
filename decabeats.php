@@ -245,6 +245,9 @@ $dc_dotchicchi = [
   ['title' => '#5 弓桁朱琴×米村姫良々', 'url' => 'https://www.youtube.com/watch?v=E2Bu5qeFCGo',
    'credit' => '撮影協力', 'place' => '梅と星', 'place_url' => 'https://ume-hoshi.jp/',
    'offshots' => [['2026-11-18', '2122978236271673725'], ['2026-11-19', '2123386071207862732'], ['2026-11-26', '2125887305458340050']]],
+  ['title' => '#6 江端妃咲×米村姫良々', 'url' => 'https://www.youtube.com/watch?v=DtfVcphXcjg',
+   'credit' => '撮影協力', 'place' => 'タッカンマリ食堂', 'place_url' => 'https://ggsd000.gorp.jp/',
+   'offshots' => [['2026-12-02', '2128049918371901673'], ['2026-12-03', '2128464534918856958']]],
 ];
 
 // J-WAVEのPodcast「offの日、どっちっち？」(2回で終了)
