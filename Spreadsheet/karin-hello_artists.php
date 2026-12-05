@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-03T19:12:06.014347+00:00 -->
+<!-- generated: 2026-12-05T00:27:28.052655+00:00 -->
 <option value="10人祭">10人祭</option>
 <option value="Berryz工房">Berryz工房</option>
 <option value="BEYOOOOONDS">BEYOOOOONDS</option>
