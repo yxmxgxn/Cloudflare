@@ -240,6 +240,11 @@ $dc_videos = [
     'url' => 'https://www.youtube.com/watch?v=l-IUnSeHQZ4',
     'id' => 'l-IUnSeHQZ4',
   ],
+  [
+    'title' => 'DECA!BEATの断熱大作戦｜お部屋のらくデコ活🏠️',
+    'url' => 'https://www.youtube.com/watch?v=QXUeXhsLVgA',
+    'id' => 'QXUeXhsLVgA',
+  ],
 ];
 
 // どっちっちchannel(毎週更新)。新しい回はここに足す(表示は新しい回が左)
@@ -572,7 +577,7 @@ function dc_x_embed(string $label, array $tw): string {
     <noscript>
       <ul class="dc-video-list">
         <?php foreach ($dc_videos as $v): ?>
-        <li><a href="<?= dc_h($v['url']) ?>" target="_blank"><?= icon('youtube-brand', 'ic ic-20') ?><?= dc_h($v['title']) ?></a>（<?= dc_h($v['date']) ?>）</li>
+        <li><a href="<?= dc_h($v['url']) ?>" target="_blank"><?= icon('youtube-brand', 'ic ic-20') ?><?= dc_h($v['title']) ?></a><?= isset($v['date']) ? '（' . dc_h($v['date']) . '）' : '' ?></li>
         <?php endforeach; ?>
       </ul>
     </noscript>
@@ -884,7 +889,7 @@ function dc_x_embed(string $label, array $tw): string {
     a.rel = 'noopener noreferrer';
     a.textContent = v.title;
     info.appendChild(a);
-    info.appendChild(document.createTextNode('（' + v.date + '）'));
+    if (v.date) info.appendChild(document.createTextNode('（' + v.date + '）'));
   }
 
   // タイトルを選んだ時点では再生しない(サムネイルの▶を押してから再生する)
