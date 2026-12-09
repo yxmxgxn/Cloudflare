@@ -104,6 +104,7 @@
       'desc' => null,
       'links' => [
         ['イベントページ', 'https://workers-tech.connpass.com/event/400818/'],
+        ['感想ブログ', 'https://www.youtube.com/watch?v=pDdK_gHt8fQ&t=6000s'],
       ],
       'blogs' => [
         ['感想ブログ', 'https://ameblo.jp/miyamotokarin-official/entry-12976962844.html'],
@@ -137,6 +138,7 @@
         . "このシステムで誰がどれだけ幸せになってくれるのか。\n技術ではなく、そこが全部を決めていました。",
       'links' => [
         ['イベントページ', 'https://qiita.com/conference/2026-autumn'],
+        ['アーカイブ動画', 'https://www.youtube.com/watch?v=ky-pz2ihO78&t=7585s'],
       ],
     ],
     [
@@ -149,6 +151,7 @@
       'desc' => 'コード知識ゼロから、生成AIの指示だけでファン参加型サイトやアンケート、生配信システムなどを自作。「こんなことができたらいいな」を最短で形にした実体験をもとに、AIを活用したものづくりの可能性と、専門人材不足に悩む地方中小企業へのヒントを語る。',
       'links' => [
         ['イベントページ', 'https://niigata-ai.jp/expo/stageevent'],
+        ['イベントページ', 'https://www.youtube.com/watch?v=d9srXSsCZvg'],
       ],
     ],
     [
@@ -166,7 +169,7 @@
         . "「つくること」そのものがAIによって大きく変わりつつある今、求められるのは単にコードを書くスキルだけではありません。2つの事例を通じて、AIに代替されにくい本質的なスキルとは何か、そしてこれからのエンジニア像や開発プロセスはどう変わっていくのかを、一緒に考える場を目指します。",
       'links' => [
         ['イベントページ（connpass）', 'https://findy.connpass.com/event/406424/'],
-        ['イベントページ（Findy）', 'https://findy-code.io/events/3J6COy3ogFL4x'],
+        ['イベントページ・アーカイブ動画（Findy）', 'https://findy-code.io/events/3J6COy3ogFL4x'],
       ],
     ],
   ];
