@@ -360,6 +360,12 @@ $dc_posts = [
     'date' => '2026年9月17日',
     'url' => 'https://x.com/Earthhacks2023/status/2100902046258086051',
   ],
+  [
+    'cat' => '断熱大作戦',
+    'title' => '断熱大作戦 メインビジュアル',
+    'date' => '2026年12月7日',
+    'url' => 'https://x.com/KankyoDecokatsu/status/2129863509148405793',
+  ],
 ];
 
 $dc_sns = [
