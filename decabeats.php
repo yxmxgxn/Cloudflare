@@ -242,6 +242,7 @@ $dc_videos = [
   ],
   [
     'title' => 'DECA!BEATの断熱大作戦｜お部屋のらくデコ活🏠️',
+    'date' => '2026年12月7日',
     'url' => 'https://www.youtube.com/watch?v=QXUeXhsLVgA',
     'id' => 'QXUeXhsLVgA',
   ],
@@ -652,6 +653,7 @@ function dc_x_embed(string $label, array $tw): string {
           <h3><?= dc_h($m['friend']) ?><span><?= dc_h($m['friend_en']) ?></span></h3>
           <p class="dc-friend-of"><a href="#<?= dc_h($m['slug']) ?>"><?= dc_h($m['name']) ?></a>のデカビートフレンズ</p>
           <p><?= dc_h($m['friend_desc'][0]) ?><br><?= dc_h($m['friend_desc'][1]) ?></p>
+          <p class="dc-friend-post"><a href="<?= dc_h('https://x.com/' . DC_X_ACCOUNT . '/status/' . $m['visual'][0] . '/photo/2') ?>" target="_blank"><?= icon('x', 'ic ic-20') ?>Xで見る（<?= dc_h(dc_jdate($m['visual'][1])) ?>）</a></p>
         </li>
         <?php endforeach; ?>
       </ul>
