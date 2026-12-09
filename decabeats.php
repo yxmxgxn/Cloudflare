@@ -179,6 +179,17 @@ $dc_members = [
   ],
 ];
 
+// 断熱大作戦のアクション(ACTION#01 から順。spot は DC_MISSION_URL の ?spot= に渡す)
+$dc_actions = [
+  ['title' => 'ACTION#01 【光速ドア・窓クローズ!!】ドアや窓は開けたらすぐ閉めよう', 'spot' => '721922'],
+  ['title' => 'ACTION#02 【窓 超断熱シールド!!】窓に断熱シートを貼ろう', 'spot' => '721923'],
+  ['title' => 'ACTION#03 【絶対★すきま風ブロック!!】ドアや窓にすきまテープを貼ろう', 'spot' => '721924'],
+  ['title' => 'ACTION#04 【足元断熱ガード!!】床にラグやマットを敷こう', 'spot' => '721925'],
+  ['title' => 'ACTION#05 【窓際冷気カッター!!】厚手＆床まで届くカーテンにしよう', 'spot' => '721926'],
+  ['title' => 'ACTION#06 【W窓バリア!!】内窓・窓交換などで家の断熱性を高めよう', 'spot' => '721927'],
+  ['title' => 'ACTION#07 【超★断熱リフォーム!!】断熱リフォームを調べよう・相談しよう', 'spot' => '721928'],
+];
+
 $dc_videos = [
   [
     'title' => '『ワッチャ☆フューチャー』',
@@ -538,6 +549,16 @@ function dc_x_embed(string $label, array $tw): string {
       </div>
     </div>
     <?php endforeach; ?>
+  </section>
+
+  <!-- 断熱大作戦 -->
+  <section class="dc-section" id="insulation">
+    <h2>断熱大作戦</h2>
+    <ul class="dc-video-list">
+      <?php foreach ($dc_actions as $a): ?>
+      <li><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $a['spot']) ?>" target="_blank"><?= dc_h($a['title']) ?></a></li>
+      <?php endforeach; ?>
+    </ul>
   </section>
 
   <!-- YouTube -->
