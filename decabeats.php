@@ -33,6 +33,8 @@ $dc_members = [
     'mission' => 'MISSION#1 移動の際に階段を利用する',
     'score' => '100',
     'spot' => '652916',
+    'insul' => 'ACTION#07 【超★断熱リフォーム!!】断熱リフォームを調べよう・相談しよう',
+    'insul_spot' => '721928',
     'intro' => ['2028410164597129579', '2026-03-02'],
     'visual' => ['2095088783930876210', '2026-09-02'],
     'tiktok' => '7611005836357356821',
@@ -56,6 +58,8 @@ $dc_members = [
     'mission' => 'MISSION#2 リサイクルのためにゴミを分別する',
     'score' => '74',
     'spot' => '653194',
+    'insul' => 'ACTION#05 【窓際冷気カッター!!】厚手＆床まで届くカーテンにしよう',
+    'insul_spot' => '721926',
     'intro' => ['2028664238454243540', '2026-03-03'],
     'visual' => ['2095118103336153138', '2026-09-02'],
     'tiktok' => '7611469573522492692',
@@ -79,6 +83,8 @@ $dc_members = [
     'mission' => 'MISSION#3 買い物の際にマイバッグを利用する',
     'score' => '59',
     'spot' => '653195',
+    'insul' => 'ACTION#02 【窓 超断熱シールド!!】窓に断熱シートを貼ろう',
+    'insul_spot' => '721923',
     'intro' => ['2029027249018855787', '2026-03-04'],
     'visual' => ['2095451311823278122', '2026-09-03'],
     'tiktok' => '7611752871318605077',
@@ -102,6 +108,8 @@ $dc_members = [
     'mission' => 'MISSION#4 牛肉の代わりに魚を食べる',
     'score' => '84',
     'spot' => '653280',
+    'insul' => 'ACTION#06 【W窓バリア!!】内窓・窓交換などで家の断熱性を高めよう',
+    'insul_spot' => '721927',
     'intro' => ['2029400475767062546', '2026-03-05'],
     'visual' => ['2095478263816867999', '2026-09-03'],
     'tiktok' => '7612262625329597716',
@@ -125,6 +133,8 @@ $dc_members = [
     'mission' => 'MISSION#5 マイボトルを利用する',
     'score' => '88',
     'spot' => '653282',
+    'insul' => 'ACTION#03 【絶対★すきま風ブロック!!】ドアや窓にすきまテープを貼ろう',
+    'insul_spot' => '721924',
     'intro' => ['2029765570149974086', '2026-03-06'],
     'visual' => ['2095791994874343640', '2026-09-04'],
     'tiktok' => '7612486397647244564',
@@ -148,6 +158,8 @@ $dc_members = [
     'mission' => 'MISSION#6 2Lの水をペットボトル1本で買う',
     'score' => '55',
     'spot' => '653295',
+    'insul' => 'ACTION#04 【足元断熱ガード!!】床にラグやマットを敷こう',
+    'insul_spot' => '721925',
     'intro' => ['2030124792330998166', '2026-03-07'],
     'visual' => ['2095840357263282534', '2026-09-04'],
     'tiktok' => '7612960023349628181',
@@ -171,6 +183,8 @@ $dc_members = [
     'mission' => 'MISSION#7 卵かけご飯を食べる',
     'score' => '21',
     'spot' => '653300',
+    'insul' => 'ACTION#01 【光速ドア・窓クローズ!!】ドアや窓は開けたらすぐ閉めよう',
+    'insul_spot' => '721922',
     'intro' => ['2030509421403734220', '2026-03-08'],
     'visual' => ['2096155764264161518', '2026-09-05'],
     'tiktok' => '7613323791078329620',
@@ -179,16 +193,6 @@ $dc_members = [
   ],
 ];
 
-// 断熱大作戦のアクション(ACTION#01 から順。spot は DC_MISSION_URL の ?spot= に渡す)
-$dc_actions = [
-  ['title' => 'ACTION#01 【光速ドア・窓クローズ!!】ドアや窓は開けたらすぐ閉めよう', 'spot' => '721922'],
-  ['title' => 'ACTION#02 【窓 超断熱シールド!!】窓に断熱シートを貼ろう', 'spot' => '721923'],
-  ['title' => 'ACTION#03 【絶対★すきま風ブロック!!】ドアや窓にすきまテープを貼ろう', 'spot' => '721924'],
-  ['title' => 'ACTION#04 【足元断熱ガード!!】床にラグやマットを敷こう', 'spot' => '721925'],
-  ['title' => 'ACTION#05 【窓際冷気カッター!!】厚手＆床まで届くカーテンにしよう', 'spot' => '721926'],
-  ['title' => 'ACTION#06 【W窓バリア!!】内窓・窓交換などで家の断熱性を高めよう', 'spot' => '721927'],
-  ['title' => 'ACTION#07 【超★断熱リフォーム!!】断熱リフォームを調べよう・相談しよう', 'spot' => '721928'],
-];
 
 $dc_videos = [
   [
@@ -520,7 +524,10 @@ function dc_x_embed(string $label, array $tw): string {
       <p class="dc-catch"><?= dc_h($m['catch'][0]) ?><br><?= dc_h($m['catch'][1]) ?></p>
       <p class="dc-meta"><span><?= dc_h($m['group']) ?></span><span>デカビートフレンズ：<?= dc_h($m['friend']) ?>（<?= dc_h($m['friend_en']) ?>）</span></p>
       <p class="dc-action">MY「デカボ」アクション：<?= dc_h($m['action']) ?></p>
+      <p class="dc-mission-head">デカボミッションvol.1</p>
       <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['spot']) ?>" target="_blank"><?= dc_h($m['mission']) ?>（デカボスコア<?= dc_h($m['score']) ?>％）</a></p>
+      <p class="dc-mission-head">断熱大作戦</p>
+      <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['insul_spot']) ?>" target="_blank"><?= dc_h($m['insul']) ?></a></p>
       <?php // 埋め込み4枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
       <div class="dc-deck">
         <div class="dc-deck-tabs" role="tablist">
@@ -549,16 +556,6 @@ function dc_x_embed(string $label, array $tw): string {
       </div>
     </div>
     <?php endforeach; ?>
-  </section>
-
-  <!-- 断熱大作戦 -->
-  <section class="dc-section" id="insulation">
-    <h2>断熱大作戦</h2>
-    <ul class="dc-video-list">
-      <?php foreach ($dc_actions as $a): ?>
-      <li><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $a['spot']) ?>" target="_blank"><?= dc_h($a['title']) ?></a></li>
-      <?php endforeach; ?>
-    </ul>
   </section>
 
   <!-- YouTube -->

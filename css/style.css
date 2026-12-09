@@ -2934,6 +2934,14 @@ a.iv-stats-row:hover {
   font-size: 14px;
 }
 
+/* ミッション欄の見出し行(デカボミッションvol.1 / 断熱大作戦) */
+.dc-mission-head {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #555;
+}
+
 /* そのメンバーのデカボミッション(プラチナマップの個別ページへ) */
 .dc-mission {
   margin: 4px 0 0;
