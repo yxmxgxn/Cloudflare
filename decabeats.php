@@ -532,13 +532,11 @@ function dc_x_embed(string $label, array $tw): string {
         <?= dc_x_embed('メンバー紹介ポスト', $m['intro']) ?>
         <?= dc_x_embed('新ビジュアル', $m['visual']) ?>
         <?php // Instagramは同じ動画なので、紹介動画の枠の中に並べる ?>
-        <?php // TikTokの埋め込みは表示するといきなり再生が始まるので、押されるまで読み込まない ?>
+        <?php // TikTokは公式のEmbed Player(autoplay=0)で、カードが表示されたときに読み込む(サムネ・大きさが出る。再生は押されるまで始まらない) ?>
         <?= dc_embed('tiktok', '紹介動画（TikTok）', $m['tiktok'],
               'https://www.tiktok.com/@' . DC_TIKTOK_ACCOUNT . '/video/' . $m['tiktok'], 'TikTokで見る',
               '<p class="dc-embed-link"><a href="' . dc_h($m['instagram']) . '" target="_blank">Instagram（同じ動画）</a></p>',
-              '',
-              '<button type="button" class="dc-tiktok-play">' . icon('tiktok-brand', 'ic dc-tiktok-icon')
-              . '<span>▶ 紹介動画を再生</span></button>') ?>
+              '') ?>
         <?= dc_x_embed('お披露目前の#デカビート だーれだ！' . $m['dareda_no'], $m['dareda']) ?>
         </div>
         <div class="dc-deck-nav">
@@ -679,8 +677,16 @@ function dc_x_embed(string $label, array $tw): string {
     if (box.dataset.loaded) return;
     box.dataset.loaded = '1';
 
-    // TikTokは押されたときに読み込む(表示した時点で再生が始まってしまうため)
-    if (box.dataset.type !== 'x') return;
+    // TikTokは公式のEmbed Player。autoplay=0 なので、読み込んでも再生は始まらず、サムネと大きさが出る
+    if (box.dataset.type === 'tiktok') {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.tiktok.com/player/v1/' + box.dataset.id + '?description=1&music_info=1&rel=0&autoplay=0';
+      f.title = 'TikTokの紹介動画';
+      f.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.querySelector('.dc-slot').appendChild(f);
+      return;
+    }
 
     // Xは <blockquote> を差し込んでからウィジェットに変換させる。
     // 変換に失敗しても引用テキストが残るので、読み込み中の表示は要らない。
@@ -797,18 +803,6 @@ function dc_x_embed(string $label, array $tw): string {
   memberTabs.addEventListener('click', function (e) {
     var btn = e.target.closest('button');
     if (btn && selectMember(btn.dataset.slug, true)) scrollToTabs(true);
-  });
-
-  // TikTok: 押されたらその場で読み込む
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.dc-tiktok-play');
-    if (!btn) return;
-    var f = document.createElement('iframe');
-    f.src = 'https://www.tiktok.com/embed/v2/' + btn.closest('.dc-embed').dataset.id;
-    f.title = 'TikTokの紹介動画';
-    f.allow = 'encrypted-media; fullscreen; picture-in-picture';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    btn.replaceWith(f);
   });
 
   window.addEventListener('hashchange', function () {
