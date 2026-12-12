@@ -229,6 +229,10 @@
         <p class="index-desc">ハロプロメンバーがYouTube番組で料理に挑戦したクッキングコーナーの料理・出演者・動画のまとめです</p>
       </div>
       <div class="card index-card">
+        <a class="index-link" href="/HelloYouTube/hellosnscheck"><?= icon('youtube-brand', 'ic ic-20') ?>ハロー！SNSチェックまとめ</a>
+        <p class="index-desc">ハロ！ステの「ハロー！SNSチェック」で取り上げられたメンバーのSNS投稿へのリンクと、動画の該当時刻のまとめです</p>
+      </div>
+      <div class="card index-card">
         <a class="index-link" href="/HelloYouTube/hello-gamelive"><?= icon('youtube-brand', 'ic ic-20') ?>ハロプロ ファミ通ゲーム実況ch 配信アーカイブまとめ</a>
         <p class="index-desc">ハロプロメンバー・OGがYouTube「ファミ通ゲーム実況ch」（ハロ通LIVE→ハロ通GAMES）でゲーム配信したアーカイブのまとめです</p>
       </div>
