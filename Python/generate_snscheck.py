@@ -5,7 +5,7 @@ PHPインクルード用のカード・フィルタ選択肢フラグメント�
 
   シート : number,movie,mc1,group1,mc2,group2,target,date,account,url,title
     number   回数(#574)。同じ回の行(=取り上げた投稿)をまとめて1枚のカードにする
-    movie    ハロ！ステの動画URL。&t= がその投稿の話をしている時刻
+    movie    ハロ！ステの動画URL。&t= がその投稿の話をしている時刻(いちばん早いものをコーナーの頭とする)
     mcN      その回のMC2人。groupN はそのときの所属
     target   取り上げられたメンバー(グループ名のこともある)
     date     投稿日
@@ -105,15 +105,20 @@ def fetch_csv(source: str) -> list[dict]:
 
 
 def fetch_master(source: str) -> dict[str, dict]:
-    """メンバーマスター: Member名 → {"yomigana": ..., "group": ...}"""
+    """メンバーマスター: Member名 → {"yomigana": ..., "group": ...}
+    同じ人が複数行あるときは後の行を使う。ただし研修生時代の行(シートの末尾に並ぶ)は、
+    その人に他のグループの行があればそちらを優先する"""
     result: dict[str, dict] = {}
     for row in fetch_csv(source):
         name = val(row, "Member")
         if not name:
             continue
+        group = val(row, "Group")
+        if group == "ハロプロ研修生" and name in result:
+            continue
         result[name] = {
             "yomigana": val(row, "Yomigana"),
-            "group": val(row, "Group"),
+            "group": group,
         }
     return result
 
@@ -169,21 +174,14 @@ def account_of(service: str, url: str, account: str) -> str:
     return account
 
 
-def video_time(url: str) -> tuple[str, str]:
-    """動画URL → (&t= を除いたURL, 39:12)。t が無ければ時刻は空"""
-    u = urllib.parse.urlparse(url)
-    query = urllib.parse.parse_qsl(u.query)
+def video_seconds(url: str) -> int | None:
+    """動画URLの &t=2352s(1h2m3s 形式も)→ 秒。t が無ければ None"""
+    query = urllib.parse.parse_qsl(urllib.parse.urlparse(url).query)
     t = next((v for k, v in query if k == "t"), "")
-    base = urllib.parse.urlunparse(
-        u._replace(query=urllib.parse.urlencode([(k, v) for k, v in query if k != "t"]))
-    )
     m = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?", t)
     if not t or not m:
-        return base, ""
-    sec = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
-    h, rest = divmod(sec, 3600)
-    mm, ss = divmod(rest, 60)
-    return base, f"{h}:{mm:02d}:{ss:02d}" if h else f"{mm}:{ss:02d}"
+        return None
+    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
 
 
 def resolve_group(name: str, master: dict, fallback: dict) -> str:
@@ -204,20 +202,14 @@ def name_span(name: str, master: dict) -> str:
 
 
 def build_title(row: dict, master: dict) -> str:
-    """1行目: MC2人(・区切り、所属を（ ）付きで)"""
-    parts = []
-    for mkey, gkey in MC_COLS:
-        name = val(row, mkey)
-        if not name:
-            continue
-        grp = val(row, gkey)
-        parts.append(f"{name_span(name, master)}（{esc(grp)}）" if grp else name_span(name, master))
-    return f'<p class="snc-title">{"・".join(parts)}</p>'
+    """1行目: MC2人(・区切り)。所属はカードに出さず、グループ絞り込みと検索にだけ使う"""
+    names = [name_span(val(row, mkey), master) for mkey, _ in MC_COLS if val(row, mkey)]
+    return f'<p class="snc-title">{"・".join(names)}</p>'
 
 
 def build_posts(posts: list[dict], master: dict) -> str:
     """取り上げた投稿: サービスアイコン + タイトル(投稿へのリンク)、
-    その下に 投稿日・取り上げられたメンバー・アカウント・動画の該当時刻"""
+    その下に 投稿日・取り上げられたメンバー・アカウント"""
     lines = []
     for p in posts:
         url = val(p, "url")
@@ -235,13 +227,6 @@ def build_posts(posts: list[dict], master: dict) -> str:
         account = account_of(service, url, val(p, "account"))
         if account:
             meta.append(f'<span class="snc-account">{esc(account)}</span>')
-        movie = val(p, "movie")
-        if movie:
-            _, t = video_time(movie)
-            meta.append(
-                f'<a class="snc-time" href="{esc(movie)}" target="_blank">'
-                f'{icon("youtube-brand", "ic")}{esc(t) or "動画"}</a>'
-            )
         lines.append(
             f'<li data-service="{esc(service)}">'
             f'<p class="snc-post">{icon(ic, "ic", label=service)}{title_html}</p>'
@@ -250,11 +235,12 @@ def build_posts(posts: list[dict], master: dict) -> str:
     return f'<ul class="snc-posts">{"".join(lines)}</ul>' if lines else ""
 
 
-def build_videos(row: dict) -> str:
-    """動画リンク(ハロ！ステ #574)。時刻を除いた動画の頭へ"""
-    url, _ = video_time(val(row, "movie"))
-    no = episode_no(row)
-    label = f"ハロ！ステ #{no}" if no is not None else f"ハロ！ステ {val(row, 'number')}"
+def build_videos(posts: list[dict]) -> str:
+    """動画リンク(ハロ！ステ #574)。いちばん早い &t= = コーナーの頭へ飛ぶ"""
+    movies = [val(p, "movie") for p in posts if val(p, "movie")]
+    url = min(movies, key=lambda m: video_seconds(m) or 0) if movies else ""
+    no = episode_no(posts[0])
+    label = f"ハロ！ステ #{no}" if no is not None else f"ハロ！ステ {val(posts[0], 'number')}"
     if not url:
         return '<p class="snc-novideo">動画なし</p>'
     return (
@@ -302,7 +288,7 @@ def build_cards(posts_by_no: dict, master: dict, fallback: dict) -> str:
             f"{build_title(head, master)}"
             f"{build_posts(posts, master)}"
             f"</div>"
-            f"{build_videos(head)}"
+            f"{build_videos(posts)}"
             "</div>"
         )
     return "\n".join(cards)

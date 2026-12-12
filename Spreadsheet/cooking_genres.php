@@ -1,4 +1,4 @@
-<!-- generated: 2026-11-26T14:32:06.624475+00:00 -->
+<!-- generated: 2026-12-12T17:04:30.395446+00:00 -->
 <option value="和食">和食</option>
 <option value="洋食">洋食</option>
 <option value="インド">インド</option>

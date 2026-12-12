@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-12T16:48:42.474876+00:00 -->
+<!-- generated: 2026-12-12T17:04:30.451432+00:00 -->
 <option value="Instagram">Instagram</option>
 <option value="アメブロ">アメブロ</option>
 <option value="X">X</option>

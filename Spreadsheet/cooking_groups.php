@@ -1,4 +1,4 @@
-<!-- generated: 2026-11-26T14:32:06.624475+00:00 -->
+<!-- generated: 2026-12-12T17:04:30.395446+00:00 -->
 <option value="モーニング娘。">モーニング娘。</option>
 <option value="アンジュルム">アンジュルム</option>
 <option value="Juice=Juice">Juice=Juice</option>
