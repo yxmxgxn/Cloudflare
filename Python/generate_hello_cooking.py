@@ -102,15 +102,20 @@ def fetch_csv(source: str) -> list[dict]:
 
 
 def fetch_master(source: str) -> dict[str, dict]:
-    """メンバーマスター: Member名 → {"yomigana": ..., "group": ...}"""
+    """メンバーマスター: Member名 → {"yomigana": ..., "group": ...}
+    同じ人が複数行あるときは後の行を使う。ただし研修生時代の行(シートの末尾に並ぶ)は、
+    その人に他のグループの行があればそちらを優先する"""
     result: dict[str, dict] = {}
     for row in fetch_csv(source):
         name = val(row, "Member")
         if not name:
             continue
+        group = val(row, "Group")
+        if group == "ハロプロ研修生" and name in result:
+            continue
         result[name] = {
             "yomigana": val(row, "Yomigana"),
-            "group": val(row, "Group"),
+            "group": group,
         }
     return result
 
@@ -137,15 +142,9 @@ def name_span(name: str) -> str:
 
 
 def build_title(row: dict) -> str:
-    """1行目: 出演メンバー(・区切り、所属を（ ）付きで)"""
-    parts = []
-    for mkey, gkey in MEMBER_COLS:
-        name = val(row, mkey)
-        if not name:
-            continue
-        grp = val(row, gkey)
-        parts.append(f"{name_span(name)}（{esc(grp)}）" if grp else name_span(name))
-    return f'<p class="ck-title">{"・".join(parts)}</p>'
+    """1行目: 出演メンバー(・区切り)。所属はカードに出さず、グループ絞り込みと検索にだけ使う"""
+    names = [name_span(val(row, mkey)) for mkey, _ in MEMBER_COLS if val(row, mkey)]
+    return f'<p class="ck-title">{"・".join(names)}</p>'
 
 
 def build_cook(row: dict) -> str:
