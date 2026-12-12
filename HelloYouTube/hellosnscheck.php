@@ -1,6 +1,6 @@
 <?php
   $title = "ハロー！SNSチェックまとめ";
-  $description = "ハロ！ステの「ハロー！SNSチェック」のコーナーで話題になったメンバーのSNS投稿（Instagram・アメブロ・X・TikTok・YouTube）を回ごとにまとめました。投稿へのリンクと、動画でその投稿について話している時刻へのリンクを掲載しています。";
+  $description = "ハロ！ステの「ハロー！SNSチェック」のコーナーで取り上げられたハロー！プロジェクトのメンバーのSNS投稿を回ごとにまとめました。Instagram・アメブロ・X・TikTok・YouTubeの投稿へのリンクと、動画でその投稿について話している時刻へのリンクをまとめ、グループ・メンバー・サービスで絞り込めます。";
   $jsonld_type = "Dataset";
   $about = [
     ["name" => "ハロー！プロジェクト", "type" => "Organization"],
@@ -10,13 +10,16 @@
 
 <main>
   <h1>ハロー！SNSチェックまとめ</h1>
-  <p>ハロ！ステの「ハロー！SNSチェック」のコーナーでは、メンバーのSNSの投稿について話しますが、その投稿へのリンクは動画の説明文にはありません。<br>
-  そこで、コーナーで取り上げられた投稿を回ごとにまとめました。</p>
-  <p>各カードは、回（動画へのリンク）とMC、取り上げられた投稿で構成されています。投稿の下の<?= icon('youtube-brand', 'ic') ?>時刻のリンクから、動画でその投稿について話しているところを見られます。<br>
-  メンバー・サービスでの絞り込み、回の並び替え、フリーワード検索ができます。メンバー名をクリックすると、そのメンバーで絞り込めます。</p>
-
+  ハロ！ステの「ハロー！SNSチェック」のコーナーで取り上げられたメンバーのSNS投稿を回ごとにまとめました。<br>
+  動画の説明文には投稿へのリンクがないので、MC・取り上げられた投稿へのリンクと、動画でその投稿について話している時刻へのリンクをまとめています。<br>
+  グループ・メンバー・サービス（Instagram・アメブロ・X・TikTok・YouTube）で絞り込みできます。<br>
+  メンバー名をクリックすると、そのメンバーで絞り込めます。
 <div id="snscheck-controls">
-  <input type="text" id="snc-search" placeholder="メンバー・グループ・投稿で絞り込み…" oninput="sncFilter()">
+  <input type="text" id="snc-search" placeholder="メンバー・投稿で絞り込み…" oninput="sncFilter()">
+  <select id="snc-group" onchange="sncGroupChange()">
+    <option value="">グループ</option>
+    <?php include $_SERVER['DOCUMENT_ROOT'] . '/Spreadsheet/snscheck_groups.php'; ?>
+  </select>
   <select id="snc-name" onchange="sncFilter()">
     <option value="">メンバー</option>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/Spreadsheet/snscheck_names.php'; ?>
@@ -24,10 +27,6 @@
   <select id="snc-service" onchange="sncFilter()">
     <option value="">サービス</option>
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/Spreadsheet/snscheck_services.php'; ?>
-  </select>
-  <select id="snc-sort" onchange="sncFilter()">
-    <option value="desc">新しい回から</option>
-    <option value="asc">古い回から</option>
   </select>
   <span id="snscheck-count"></span>
 </div>
@@ -43,63 +42,87 @@
   var allCards = Array.from(container.querySelectorAll('.snc-card')).map(function(el) {
     return {
       el: el,
-      ep: parseInt(el.getAttribute('data-ep'), 10) || 0,
-      names: (el.getAttribute('data-names') || '').split('|'),
+      groups: (el.getAttribute('data-groups') || '').split('|').filter(Boolean),
+      names: (el.getAttribute('data-names') || '').split('|').filter(Boolean),
+      services: (el.getAttribute('data-services') || '').split('|').filter(Boolean),
+      posts: Array.from(el.querySelectorAll('.snc-posts li')),
       search: (el.getAttribute('data-search') || '').toLowerCase(),
-      posts: Array.from(el.querySelectorAll('.snc-post')),
     };
   });
 
   function sncFilter() {
     var q = document.getElementById('snc-search').value.toLowerCase();
-    var name = document.getElementById('snc-name').value;
-    var service = document.getElementById('snc-service').value;
-    var sort = document.getElementById('snc-sort').value;
+    var gr = document.getElementById('snc-group').value;
+    var nm = document.getElementById('snc-name').value;
+    var sv = document.getElementById('snc-service').value;
 
-    var filtered = allCards.filter(function(c) {
-      // サービスで絞ったときは、カードの中の投稿もそのサービスのものだけ出す
-      var shown = 0;
-      c.posts.forEach(function(p) {
-        var ok = !service || p.getAttribute('data-service') === service;
-        p.style.display = ok ? '' : 'none';
-        if (ok) shown++;
+    var shown = 0;
+    allCards.forEach(function(card) {
+      var ok =
+        (!q || card.search.indexOf(q) !== -1) &&
+        (!gr || card.groups.indexOf(gr) !== -1) &&
+        (!nm || card.names.indexOf(nm) !== -1) &&
+        (!sv || card.services.indexOf(sv) !== -1);
+      card.el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+      // サービスで絞ったときは、カードの中もそのサービスの投稿だけにする
+      card.posts.forEach(function(li) {
+        li.style.display = (!sv || li.getAttribute('data-service') === sv) ? '' : 'none';
       });
-      return shown > 0
-        && (!q || c.search.indexOf(q) !== -1)
-        && (!name || c.names.indexOf(name) !== -1);
     });
 
-    filtered.sort(function(a, b) { return sort === 'asc' ? a.ep - b.ep : b.ep - a.ep; });
+    document.getElementById('snscheck-count').textContent = shown + ' 回 / 全' + allCards.length + ' 回';
 
-    allCards.forEach(function(c) { c.el.style.display = 'none'; });
-    filtered.forEach(function(c) {
-      c.el.style.display = '';
-      container.appendChild(c.el);
-    });
-
-    document.getElementById('snscheck-count').textContent =
-      filtered.length + ' 回 / 全' + allCards.length + ' 回';
-
+    // 選択中(先頭の既定以外を選んだ)プルダウンだけ太字にする
     Array.prototype.forEach.call(
       document.querySelectorAll('#snscheck-controls select'),
-      function(s) { s.classList.toggle('is-active', s.selectedIndex > 0 && s.id !== 'snc-sort'); }
+      function(s) { s.classList.toggle('is-active', s.selectedIndex > 0); }
     );
+  }
+
+  // グループを選ぶと、メンバー選択肢をそのグループの人だけに絞る。
+  // 選んでいたメンバーがそのグループに居なければ解除する。
+  function sncSyncNames() {
+    var gr = document.getElementById('snc-group').value;
+    var nameSel = document.getElementById('snc-name');
+    var stillValid = false;
+    Array.prototype.forEach.call(nameSel.options, function(o) {
+      if (!o.value) return; // 「メンバー」(プレースホルダ)
+      var show = !gr || (o.getAttribute('data-group') || '') === gr;
+      o.hidden = !show;
+      o.disabled = !show;
+      if (o.value === nameSel.value && show) stillValid = true;
+    });
+    if (!stillValid) nameSel.value = ''; // 隠れた選択は解除
+  }
+
+  function sncGroupChange() {
+    sncSyncNames();
+    sncFilter();
   }
 
   // メンバー名クリックでそのメンバーに絞り込む
   container.addEventListener('click', function(e) {
     var target = e.target.closest('.snc-name');
     if (!target) return;
-    var sel = document.getElementById('snc-name');
     var name = target.getAttribute('data-name') || '';
-    if (!Array.prototype.some.call(sel.options, function(o) { return o.value === name; })) return;
-    sel.value = name;
+    var nameSel = document.getElementById('snc-name');
+    var exists = false;
+    for (var i = 0; i < nameSel.options.length; i++) {
+      if (nameSel.options[i].value === name) { exists = true; break; }
+    }
+    if (!exists) return;
+    document.getElementById('snc-group').value = ''; // グループ絞り込みは解除
+    sncSyncNames();                                  // 隠れていた候補を戻す
+    nameSel.value = name;
     sncFilter();
-    sel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    nameSel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
+  sncSyncNames();
   sncFilter();
   window.sncFilter = sncFilter;
+  window.sncGroupChange = sncGroupChange;
 })();
 </script>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/common/footer.php'; ?>
