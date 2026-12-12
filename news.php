@@ -8,6 +8,8 @@
 <main>
   このHPの更新履歴です。更新日時と内部リンク、また修正内容を掲載しています。※軽微な修正やデータ追加は省略しています。
   <dl>
+  <dt>2026/12/13</dt>
+  <dd><a href="/HelloYouTube/hellosnscheck">ハロー！SNSチェック</a>のページを追加</dd>
   <dt>2026/11/12</dt>
   <dd><a href="/common/about">このサイトについて</a>のページを追加</dd>
   <dt>2026/11/12</dt>

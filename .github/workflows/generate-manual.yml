@@ -27,6 +27,7 @@ on:
           - "oneplusone (ONE PLUS ONE・One on One)"
           - "shopevent (ハロショイベント)"
           - "sns (SNS一覧)"
+          - "snscheck (ハロー！SNSチェック)"
           - "timeline (在籍タイムライン画像)"
           - "vocalo (今日のボカロ)"
           - "vocaloclub (宮本佳林のボカロ部)"
@@ -84,6 +85,7 @@ jobs:
           run_if interview  generate_interview.py
           run_if gamelive   generate_gamelive.py
           run_if sns        generate_sns.py
+          run_if snscheck   generate_snscheck.py
           run_if shopevent  generate_shopevent.py
           run_if bustour    generate_bustour.py
           run_if timeline   timeline.py
