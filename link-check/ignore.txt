@@ -20,6 +20,7 @@ social-plugins.line.me  # 各ページ下のLINEシェアボタン。投稿画�
 https://www.threads.com/intent/   # 各ページ下のThreadsシェアボタン。同上
 maps.app.goo.gl         # Googleマップの短縮URL。必ず地図の長いURLへ転送されるので、毎回「転送」に出るだけ
 https://www.youtube.com/watch_videos   # セトリの動画をIDの列挙で並べたもの(わざと)。YouTubeが自動生成のプレイリストへ転送するので毎回「転送」に出る
+music.apple.com         # Apple Music。アルバム(/jp/album/)も曲(/jp/song/)も必ず日本語名つきのURLへ転送されるので、毎回「転送」に出るだけ(代わりに、消えたアルバムの切れは検知できなくなる)
 
 # --- botを弾くので誤検知にしかならない ---
 x.com
