@@ -163,26 +163,41 @@ def place_short(place: str) -> str:
 def fetch_blogs() -> dict[tuple[str, str], dict[str, str]]:
     """(開催日, メンバー) -> そのイベント当日のブログ記事。
 
-    ヘッダーに Member が2つあって DictReader だと潰れるので位置で読む。
-    列: ID,Date,Member,Blog,ThemeID,Status,EntryDate,EntryURL,EntryTitle,WebArcive
+    ヘッダーに Member が2つあって DictReader だと潰れるので、ヘッダー名から
+    列番号を引いて読む(同名は最初の列を採用)。列の並びが変わっても追従する。
+    列: ID,Date,Member,Blog,Member,Status,EntryDate,EntryTitle,EntryURL,WebArcive
     Blog が空の行は「ブログごと消えた」の意味で、元記事のリンクは出さず魚拓だけ出す。
     """
     url = f"{PUB_BASE}?gid={GID_BLOGS}&single=true&output=csv"
     with urllib.request.urlopen(url) as res:
         content = res.read().decode("utf-8")
 
+    rows = list(csv.reader(io.StringIO(content)))
+    header = [h.strip() for h in rows[0]] if rows else []
+    col: dict[str, int] = {}
+    for i, h in enumerate(header):
+        col.setdefault(h, i)
+    need = ["Date", "Member", "Blog", "EntryURL", "EntryTitle", "WebArcive"]
+    missing = [h for h in need if h not in col]
+    if missing:
+        warn(f"ブログタブに列がありません: {'、'.join(missing)}", title="ブログ列の欠落")
+        return {}
+
+    def cell(row: list[str], name: str) -> str:
+        i = col[name]
+        return row[i].strip() if i < len(row) else ""
+
     out: dict[tuple[str, str], dict[str, str]] = {}
-    for row in list(csv.reader(io.StringIO(content)))[1:]:
-        row = (row + [""] * 10)[:10]
-        d = parse_date(row[1])
-        name = row[2].strip()
-        entry, arc = row[7].strip(), row[9].strip()
+    for row in rows[1:]:
+        d = parse_date(cell(row, "Date"))
+        name = cell(row, "Member")
+        entry, arc = cell(row, "EntryURL"), cell(row, "WebArcive")
         if not (d and name) or not (entry or arc):
             continue
         out[(d.isoformat(), name)] = {
-            "blog": row[3].strip(),
+            "blog": cell(row, "Blog"),
             "entry": entry,
-            "title": row[8].strip(),
+            "title": cell(row, "EntryTitle"),
             "arc": arc,
         }
     return out
