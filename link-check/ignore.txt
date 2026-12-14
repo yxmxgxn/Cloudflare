@@ -31,6 +31,17 @@ tiktok.com
 amazon.co.jp
 amzn.to
 amzn.asia
+recochoku.jp           # レコチョク。botを弾く
+https://www.youtube.com/@   # YouTubeのチャンネル(@ハンドル)。botを弾く。個別動画(watch?v=)は oEmbed で見分けられるので除外しない
+https://www.youtube.com/c/
+https://www.youtube.com/channel/
+https://www.youtube.com/playlist
+https://www.youtube.com/user/
+https://www.youtube.com/girlsnightoutch
+https://www.youtube.com/helloprojectstation
+https://www.youtube.com/mlinemusic
+https://www.youtube.com/tinytinytiny
+https://www.youtube.com/upcomi
 
 # --- 自分で管理していて、閲覧のみで共有しているもの ---
 https://docs.google.com/spreadsheets/   # 元データのスプレッドシート。ログインなしで見に行くとログイン画面へ転送されるだけ
