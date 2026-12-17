@@ -50,6 +50,9 @@ $tour_diaries = [
   '宮本佳林 Sweet Box 2026～Happy Valentine\'s Day!～' => [
     ['id' => 'wnRSEIqhfQw', 'start' => 749, 'date' => '2026/2/15', 'title' => '第一ホテル両国「清澄」', 'sub' => '出演：宮本佳林'],
   ],
+  '宮本佳林 5周年記念LIVE TOUR 2026 ' => [
+    ['id' => '0oK1muFASLc', 'start' => 636, 'date' => '2026/12/1', 'title' => 'KT Zepp Yokohama', 'sub' => '出演：宮本佳林'],
+  ],
   'M-line Special 2022～My Wish～' => [
     ['id' => 'eKVQvIM6W4E', 'start' => 1207, 'date' => '2022/2/13', 'title' => '松下IMPホール（初日コメント）', 'sub' => '出演：夏焼雅・宮本佳林'],
     ['id' => 'WlIBruzMF3c', 'start' => 1038, 'date' => '2022/3/21', 'title' => '広島JMSアステールプラザ 大ホール', 'sub' => '出演：宮本佳林・植村あかり'],

@@ -168,6 +168,9 @@ $solo_sections = [
     ['title' => 'SUPER IDOL -Especial-', 'videos' => [
       ['id' => '0QUyUk8CGcA', 'start' => 242, 'label' => '宮本佳林 バースデーイベント2024～CONTINUE～', 'note' => '2024/12/1 新都市ホール'],
     ]],
+   ['title' => 'SUPER IDOL -Especial-', 'videos' => [
+      ['id' => 'dDV5v7le8Mg', 'start' => 1083, 'label' => '宮本佳林 5周年記念LIVE TOUR 2026', 'note' => '2026/10/31 柏PALOOZA'],
+    ]],
   ],
   'コピンクス名義' => [
     ['title' => 'カリーナノッテ', 'videos' => [
