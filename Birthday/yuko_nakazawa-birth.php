@@ -168,8 +168,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2016年6月18日</td><td>13:30</td><td>YUKO NAKAZAWA ☆ BIRTHDAY EVENT &quot;What’s up？&quot;～2016.6.18～</td><td>BLUE MOOD（<a href="https://www.google.com/maps/search/?api=1&amp;query=BLUE%20MOOD%09%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
-<tr><td>2016年6月18日</td><td>17:30</td><td>YUKO NAKAZAWA ☆ BIRTHDAY EVENT &quot;What’s up？&quot;～2016.6.18～</td><td>BLUE MOOD（<a href="https://www.google.com/maps/search/?api=1&amp;query=BLUE%20MOOD%09%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr class="row-even"><td>2016年6月18日</td><td>13:30</td><td>YUKO NAKAZAWA ☆ BIRTHDAY EVENT &quot;What’s up？&quot;～2016.6.18～</td><td>BLUE MOOD（<a href="https://www.google.com/maps/search/?api=1&amp;query=BLUE%20MOOD%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr><td>2016年6月18日</td><td>17:30</td><td>YUKO NAKAZAWA ☆ BIRTHDAY EVENT &quot;What’s up？&quot;～2016.6.18～</td><td>BLUE MOOD（<a href="https://www.google.com/maps/search/?api=1&amp;query=BLUE%20MOOD%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
 </tbody>
 </table>
 44歳（2017年）

@@ -112,8 +112,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2026年12月8日</td><td>17:00</td><td>アンジュルム 川名凜バースデーイベント2026</td><td>一ツ橋ホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E3%83%84%E6%A9%8B%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
-<tr><td>2026年12月8日</td><td>19:30</td><td>アンジュルム 川名凜バースデーイベント2026</td><td>一ツ橋ホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E3%83%84%E6%A9%8B%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr class="row-even"><td>2026年12月8日</td><td>17:00</td><td>アンジュルム 川名凜バースデーイベント2026</td><td>一ツ橋ホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E3%83%84%E6%A9%8B%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27772" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr><td>2026年12月8日</td><td>19:30</td><td>アンジュルム 川名凜バースデーイベント2026</td><td>一ツ橋ホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E3%83%84%E6%A9%8B%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27773" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
 

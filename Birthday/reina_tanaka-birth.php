@@ -243,8 +243,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2026年11月9日</td><td>16:50</td><td>田中れいなバースデーイベント おつかれいな会14！</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
-<tr><td>2026年11月9日</td><td>19:20</td><td>田中れいなバースデーイベント おつかれいな会14！</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr class="row-even"><td>2026年11月9日</td><td>16:50</td><td>田中れいなバースデーイベント おつかれいな会14！～れーな天国♪～</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27545" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr><td>2026年11月9日</td><td>19:20</td><td>田中れいなバースデーイベント おつかれいな会14！～れーな天国♪～</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27546" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
 

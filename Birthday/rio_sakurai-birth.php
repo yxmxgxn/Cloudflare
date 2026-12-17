@@ -91,8 +91,10 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2026年11月10日</td><td>17:00</td><td>モーニング娘。'26 櫻井梨央バースデーイベント</td><td>NEW PIER HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=NEW%20PIER%20HALL%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
-<tr><td>2026年11月10日</td><td>19:30</td><td>モーニング娘。'26 櫻井梨央バースデーイベント</td><td>NEW PIER HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=NEW%20PIER%20HALL%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr class="row-even"><td>2026年11月10日</td><td>17:00</td><td>モーニング娘。'26 櫻井梨央バースデーイベント</td><td>NEW PIER HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=NEW%20PIER%20HALL%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27543" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr><td>2026年11月10日</td><td>19:30</td><td>モーニング娘。'26 櫻井梨央バースデーイベント</td><td>NEW PIER HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=NEW%20PIER%20HALL%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27544" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr class="row-even"><td>2026年11月16日</td><td>16:30</td><td>モーニング娘。'26 櫻井梨央バースデーイベント in 大阪</td><td>YES THEATER（<a href="https://www.google.com/maps/search/?api=1&amp;query=YES%20THEATER%20%E5%A4%A7%E9%98%AA%E5%BA%9C" target="_blank">地図</a>）</td><td>大阪府</td><td><a href="https://hp-setlist.com/stage/27541" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr><td>2026年11月16日</td><td>18:30</td><td>モーニング娘。'26 櫻井梨央バースデーイベント in 大阪</td><td>YES THEATER（<a href="https://www.google.com/maps/search/?api=1&amp;query=YES%20THEATER%20%E5%A4%A7%E9%98%AA%E5%BA%9C" target="_blank">地図</a>）</td><td>大阪府</td><td><a href="https://hp-setlist.com/stage/27542" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
 

@@ -246,7 +246,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2026年12月19日</td><td></td><td>宮本佳林バースデーイベント2026</td><td>LANDMARK HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=LANDMARK%20HALL%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C" target="_blank">地図</a>）</td><td>神奈川県</td><td></td></tr>
+<tr class="row-even"><td>2026年12月19日</td><td>15:30</td><td>宮本佳林 バースデーイベント2026～みんながかんがえたさいきょうの宮本佳林～</td><td>LANDMARK HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=LANDMARK%20HALL%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C" target="_blank">地図</a>）</td><td>神奈川県</td><td></td></tr>
+<tr><td>2026年12月19日</td><td>17:50</td><td>宮本佳林 バースデーイベント2026～みんながかんがえたさいきょうの宮本佳林～</td><td>LANDMARK HALL（<a href="https://www.google.com/maps/search/?api=1&amp;query=LANDMARK%20HALL%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C" target="_blank">地図</a>）</td><td>神奈川県</td><td></td></tr>
 </tbody>
 </table>
 

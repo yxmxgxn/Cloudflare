@@ -65,6 +65,23 @@
 <tr><td>2026年3月3日</td><td>19:45</td><td>Juice=Juice 石山咲良バースデーイベント2026 in 名古屋</td><td>ミッドランドスクエア シネマ2（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9F%E3%83%83%E3%83%89%E3%83%A9%E3%83%B3%E3%83%89%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%20%E3%82%B7%E3%83%8D%E3%83%9E2%20%E6%84%9B%E7%9F%A5%E7%9C%8C" target="_blank">地図</a>）</td><td>愛知県</td><td><a href="https://hp-setlist.com/stage/23328" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
+23歳（2027年）
+<table class="birthday-table">
+<thead>
+<tr>
+<th>日付</th>
+<th>開演</th>
+<th>イベント名</th>
+<th>会場</th>
+<th>都道府県</th>
+<th>セットリスト</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td>2027年3月1日</td><td>16:45</td><td>Juice=Juice 石山咲良バースデーイベント2027</td><td>せたがやイーグレットホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%9B%E3%81%9F%E3%81%8C%E3%82%84%E3%82%A4%E3%83%BC%E3%82%B0%E3%83%AC%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr><td>2027年3月1日</td><td>19:15</td><td>Juice=Juice 石山咲良バースデーイベント2027</td><td>せたがやイーグレットホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%9B%E3%81%9F%E3%81%8C%E3%82%84%E3%82%A4%E3%83%BC%E3%82%B0%E3%83%AC%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+</tbody>
+</table>
 
 </main>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/Generated/birthday_generated.php'; ?>

@@ -277,8 +277,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td>2026年10月28日</td><td>17:15</td><td>譜久村聖バースデーイベント2026</td><td>北とぴあ さくらホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E3%81%A8%E3%81%B4%E3%81%82%20%E3%81%95%E3%81%8F%E3%82%89%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
-<tr><td>2026年10月28日</td><td>19:30</td><td>譜久村聖バースデーイベント2026</td><td>北とぴあ さくらホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E3%81%A8%E3%81%B4%E3%81%82%20%E3%81%95%E3%81%8F%E3%82%89%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr class="row-even"><td>2026年10月28日</td><td>17:15</td><td>譜久村聖バースデーイベント2026～Dear30♢～</td><td>北とぴあ さくらホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E3%81%A8%E3%81%B4%E3%81%82%20%E3%81%95%E3%81%8F%E3%82%89%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27547" target="_blank">Tomoko（セットリスト）</a></td></tr>
+<tr><td>2026年10月28日</td><td>19:30</td><td>譜久村聖バースデーイベント2026～Dear30♢～</td><td>北とぴあ さくらホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E3%81%A8%E3%81%B4%E3%81%82%20%E3%81%95%E3%81%8F%E3%82%89%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/27548" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
 
