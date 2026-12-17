@@ -551,12 +551,11 @@ function dc_x_embed(string $label, array $tw): string {
       <?php // 埋め込み5枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
       <div class="dc-deck">
         <div class="dc-deck-tabs" role="tablist">
-          <?php foreach (['必殺技ビジュアル', '紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no']] as $i => $label): ?>
+          <?php foreach (['紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no'], '必殺技ビジュアル'] as $i => $label): ?>
           <button type="button" role="tab" data-card="<?= $i ?>"><?= dc_h($label) ?></button>
           <?php endforeach; ?>
         </div>
         <div class="dc-embeds">
-        <?= dc_x_embed('必殺技ビジュアル', $m['finisher']) ?>
         <?= dc_x_embed('メンバー紹介ポスト', $m['intro']) ?>
         <?= dc_x_embed('新ビジュアル', $m['visual']) ?>
         <?php // Instagramは同じ動画なので、紹介動画の枠の中に並べる ?>
@@ -566,6 +565,7 @@ function dc_x_embed(string $label, array $tw): string {
               '<p class="dc-embed-link"><a href="' . dc_h($m['instagram']) . '" target="_blank">Instagram（同じ動画）</a></p>',
               '') ?>
         <?= dc_x_embed('お披露目前の#デカビート だーれだ！' . $m['dareda_no'], $m['dareda']) ?>
+        <?= dc_x_embed('必殺技ビジュアル', $m['finisher']) ?>
         </div>
         <div class="dc-deck-nav">
           <button type="button" class="dc-deck-prev" aria-label="前のカード">‹</button>
