@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-12T17:04:30.395446+00:00 -->
+<!-- generated: 2026-12-17T17:24:14.976915+00:00 -->
 <option value="焼き菓子">焼き菓子</option>
 <option value="高温調理">高温調理</option>
 <option value="蒸し菓子">蒸し菓子</option>
