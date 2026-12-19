@@ -3086,7 +3086,13 @@ a.iv-stats-row:hover {
   border-radius: 0 0 10px 10px;
   background: #fff;
   box-shadow: 5px 5px 0 #fff, 5px 5px 0 2px #000, 10px 10px 0 #fff, 10px 10px 0 2px #000;
-  min-height: 200px;
+  /* カードごとに高さが違っても矢印の位置が動かないよう、先に大きめの枠を取っておく。
+     これより高い埋め込みが来たら JS が枠を広げ、その後は縮めない */
+  min-height: 640px;
+}
+
+@media (max-width: 480px) {
+  .dc-deck .dc-embeds { min-height: 580px; }
 }
 
 .dc-embed:not([hidden]) {
