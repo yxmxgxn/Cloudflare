@@ -732,6 +732,23 @@ function dc_x_embed(string $label, array $tw): string {
     });
     deck.querySelector('.dc-deck-count').textContent = (i + 1) + ' / ' + cards.length;
     loadEmbed(cards[i]);
+    growStage(deck, cards[i]);
+  }
+
+  // 読み込みで高さが変わるカードがあっても、枠は広がる一方にして矢印の位置を動かさない
+  function growStage(deck, card) {
+    var stage = deck.querySelector('.dc-embeds');
+    if (!stage.dataset.watching) {
+      stage.dataset.watching = '1';
+      if (window.ResizeObserver) {
+        new ResizeObserver(function () {
+          var visible = stage.querySelector('.dc-embed:not([hidden])');
+          if (!visible) return;
+          var h = Math.ceil(visible.getBoundingClientRect().height) + 28;   // 上下のpadding分
+          if (h > (parseFloat(stage.style.minHeight) || 0)) stage.style.minHeight = h + 'px';
+        }).observe(stage);
+      }
+    }
   }
 
   document.addEventListener('click', function (e) {
