@@ -1,1 +1,1 @@
-<p class="last-update">更新日：2026/12/22</p>
+<p class="last-update">更新日：2026/12/23</p>
