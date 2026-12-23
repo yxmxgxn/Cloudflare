@@ -259,6 +259,10 @@
         <p class="index-desc">Juice=Juiceの公式チャンネルの密着映像をまとめです</p>
       </div>
       <div class="card index-card">
+        <a class="index-link" href="/JuiceJuice/more-mi-collab"><?= icon('tiktok', 'ic ic-20') ?>Juice=Juice 盛れ！ミ・アモーレ コラボ踊ってみたまとめ</a>
+        <p class="index-desc">Juice=Juiceが他のグループ・アーティスト・芸能人などと一緒に「盛れ！ミ・アモーレ」を踊った投稿のまとめです。メンバー・コラボ相手で絞り込めて、その場で再生できます</p>
+      </div>
+      <div class="card index-card">
         <a class="index-link" href="/kazenifukarete"><?= icon('pin', 'ic ic-20') ?>Juice=Juice 風に吹かれて MV ロケ地</a>
         <p class="index-desc">Juice=Juiceの風に吹かれてMV公開後すぐにロケ地を特定して同じ角度で写真を撮ったものです</p>
       </div>

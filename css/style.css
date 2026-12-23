@@ -987,7 +987,8 @@ footer {
 
 /* ===== ハロプロ映画一覧 ===== */
 
-#movies-controls {
+#movies-controls,
+#mc-controls {
   display: flex;
   gap: 10px;
   margin: 12px 0;
@@ -995,7 +996,8 @@ footer {
   align-items: center;
 }
 
-#movies-controls input[type="text"] {
+#movies-controls input[type="text"],
+#mc-controls input[type="text"] {
   flex: 1;
   min-width: 100px;
   padding: 6px 10px;
@@ -1003,13 +1005,15 @@ footer {
   font-size: 14px;
 }
 
-#movies-controls select {
+#movies-controls select,
+#mc-controls select {
   padding: 6px 10px;
   border: 1px solid #ccc;
   font-size: 14px;
 }
 
-#movies-count {
+#movies-count,
+#mc-count {
   font-size: 13px;
   color: #888;
   white-space: nowrap;
@@ -1028,6 +1032,55 @@ footer {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+/* ===== 盛れ！ミ・アモーレ コラボ踊ってみたまとめ(表の見た目は .hanakin-table、埋め込みは .pf-embed と共用) ===== */
+
+.mc-table td.pf-links {
+  white-space: nowrap;
+}
+
+.mc-table td.pf-links a {
+  margin-right: 6px;
+}
+
+/* メンバー・コラボ相手は人数が多いと長いので折り返す */
+.mc-table td.mc-members,
+.mc-table td.mc-partner {
+  white-space: normal;
+  min-width: 9em;
+}
+
+/* 11人全員の回は名前を並べず、この印だけ出す */
+.mc-all {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #555;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .mc-table th,
+  .mc-table td {
+    padding: 5px 4px;
+    font-size: 12px;
+  }
+
+  .mc-table td.pf-links {
+    white-space: normal;
+  }
+
+  .mc-table td.mc-members,
+  .mc-table td.mc-partner {
+    min-width: 0;
+  }
+
+  .mc-table td.pf-links a {
+    margin-right: 2px;
+  }
 }
 
 .movie-card .mv-card-title {

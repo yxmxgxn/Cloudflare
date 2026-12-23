@@ -23,6 +23,7 @@ on:
           - "members (メンバー一覧)"
           - "mhello (エムハロイベント)"
           - "mixjuice (MIX=Juice)"
+          - "moremicollab (盛れ！ミ・アモーレ コラボ踊ってみた)"
           - "movies (出演映画)"
           - "oneplusone (ONE PLUS ONE・One on One)"
           - "shopevent (ハロショイベント)"
@@ -79,6 +80,7 @@ jobs:
           run_if members    generate_members.py
           run_if mixjuice   generate_mixjuice.py
           run_if oneplusone generate_oneplusone.py
+          run_if moremicollab generate_moremicollab.py
           run_if movies     generate_movies.py
           run_if vocalo     generate_vocalo.py
           run_if vocaloclub generate_vocaloclub.py
