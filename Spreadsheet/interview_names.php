@@ -1,5 +1,4 @@
-<!-- generated: 2026-11-14T04:32:15.332283+00:00 -->
-<option value="c" data-group="">c</option>
+<!-- generated: 2026-12-23T06:39:27.071128+00:00 -->
 <option value="相川茉穂" data-group="アンジュルム">相川茉穂</option>
 <option value="秋山眞緒" data-group="つばきファクトリー">秋山眞緒</option>
 <option value="浅倉樹々" data-group="つばきファクトリー">浅倉樹々</option>
@@ -9,6 +8,7 @@
 <option value="飯田圭織" data-group="モーニング娘。">飯田圭織</option>
 <option value="生田衣梨奈" data-group="モーニング娘。">生田衣梨奈</option>
 <option value="石井泉羽" data-group="つばきファクトリー">石井泉羽</option>
+<option value="石川梨華" data-group="モーニング娘。">石川梨華</option>
 <option value="石栗奏美" data-group="OCHA NORMA">石栗奏美</option>
 <option value="石黒彩" data-group="モーニング娘。">石黒彩</option>
 <option value="石田亜佑美" data-group="モーニング娘。">石田亜佑美</option>
@@ -22,12 +22,14 @@
 <option value="入江里咲" data-group="Juice=Juice">入江里咲</option>
 <option value="植村あかり" data-group="Juice=Juice">植村あかり</option>
 <option value="植村葉純" data-group="ロージークロニクル">植村葉純</option>
+<option value="魚住有希" data-group="LoVendoЯ">魚住有希</option>
 <option value="江口紗耶" data-group="BEYOOOOONDS">江口紗耶</option>
 <option value="江端妃咲" data-group="Juice=Juice">江端妃咲</option>
 <option value="遠藤彩加里" data-group="Juice=Juice">遠藤彩加里</option>
 <option value="太田遥香" data-group="アンジュルム">太田遥香</option>
 <option value="大坪茉乃" data-group="BEYOOOOONDS">大坪茉乃</option>
 <option value="岡井千聖" data-group="℃-ute">岡井千聖</option>
+<option value="岡田万里奈" data-group="LoVendoЯ">岡田万里奈</option>
 <option value="岡村ほまれ" data-group="モーニング娘。">岡村ほまれ</option>
 <option value="岡村美波" data-group="BEYOOOOONDS">岡村美波</option>
 <option value="尾形春水" data-group="モーニング娘。">尾形春水</option>
@@ -59,6 +61,7 @@
 <option value="工藤由愛" data-group="Juice=Juice">工藤由愛</option>
 <option value="窪田七海" data-group="OCHA NORMA">窪田七海</option>
 <option value="小島はな" data-group="BEYOOOOONDS">小島はな</option>
+<option value="小林梓" data-group="カントリー娘。">小林梓</option>
 <option value="小林萌花" data-group="BEYOOOOONDS">小林萌花</option>
 <option value="小湊美和" data-group="太陽とシスコムーン">小湊美和</option>
 <option value="紺野あさ美" data-group="モーニング娘。">紺野あさ美</option>
@@ -88,7 +91,7 @@
 <option value="田口夏実" data-group="こぶしファクトリー">田口夏実</option>
 <option value="竹内朱莉" data-group="アンジュルム">竹内朱莉</option>
 <option value="田代すみれ" data-group="OCHA NORMA">田代すみれ</option>
-<option value="田中れいな" data-group="モーニング娘。">田中れいな</option>
+<option value="田中れいな" data-group="LoVendoЯ|モーニング娘。">田中れいな</option>
 <option value="谷本安美" data-group="つばきファクトリー">谷本安美</option>
 <option value="田村芽実" data-group="アンジュルム">田村芽実</option>
 <option value="為永幸音" data-group="アンジュルム">為永幸音</option>
@@ -146,6 +149,7 @@
 <option value="矢島舞美" data-group="℃-ute">矢島舞美</option>
 <option value="保田圭" data-group="モーニング娘。">保田圭</option>
 <option value="梁川奈々美" data-group="カントリー・ガールズ|Juice=Juice">梁川奈々美</option>
+<option value="柳原尋美" data-group="カントリー娘。">柳原尋美</option>
 <option value="山木梨沙" data-group="カントリー・ガールズ">山木梨沙</option>
 <option value="山岸理子" data-group="つばきファクトリー">山岸理子</option>
 <option value="山﨑愛生" data-group="モーニング娘。">山﨑愛生</option>
@@ -155,6 +159,7 @@
 <option value="吉田姫杷" data-group="ロージークロニクル">吉田姫杷</option>
 <option value="米村姫良々" data-group="OCHA NORMA">米村姫良々</option>
 <option value="豫風瑠乃" data-group="つばきファクトリー">豫風瑠乃</option>
+<option value="りんね" data-group="カントリー娘。">りんね</option>
 <option value="リンリン" data-group="モーニング娘。">リンリン</option>
 <option value="和田彩花" data-group="アンジュルム">和田彩花</option>
 <option value="和田桜子" data-group="こぶしファクトリー">和田桜子</option>
