@@ -27,6 +27,7 @@ input, textarea, button, select { font-family: inherit; }
 .kb-head { padding-top: 28px; padding-bottom: 8px; }
 .kb-head h1 { margin: 0; font-size: 1.45rem; letter-spacing: .02em; }
 .kb-head h1 a { color: inherit; text-decoration: none; }
+@media screen and (max-width: 768px) { .kb-head h1 { font-size: 18px; } }
 .kb-lead { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
 
 /* Google で探す */

@@ -9,11 +9,8 @@
 <main>
   <h1>ハロプロメンバーが語るインタビュー・Web記事まとめ</h1>
   <p id="iv-member-lead" hidden></p><?php // メンバー別ページ(?m=)のとき worker/index.js が中身を入れて表示する ?>
-  <p>ハロー！プロジェクトのメンバー本人の言葉が読めるWeb記事（インタビュー・対談・連載・コラムなど）をまとめています。</p>
-  <p>記事本文・タイトル・連載名・メンバー名を対象にしたキーワード検索ができます。検索すると何で一致したかがカードに出ます。年別・媒体別の件数は<a href="/hello-articles-stats">件数のページ</a>にまとめています。</p>
-  <p>元記事が読めなくなったものはアーカイブを開けます。</p>
-  <p>グループ・メンバーを選ぶか、検索ワードを入れてEnterを押すと、全<?= trim(@file_get_contents($_SERVER['DOCUMENT_ROOT'] . '/Generated/interview_total.txt')) ?: '' ?>件から絞り込んで20件ずつ表示します。</p>
-  <p>2026/09/14 宮本佳林さん・工藤遥さん・最近のグループ・記事を中心に少しずつ管理人手作業で集めています</p>
+  <p>宮本佳林さん・工藤遥さん・最近のグループや記事を中心に、管理人が手作業で少しずつ集めています。<br>
+  <a href="/hello-articles-stats">年別・媒体別の件数</a></p>
 <div id="interview-controls">
   <input type="text" id="iv-search" placeholder="本文・タイトル・連載名・メンバー名を検索（Enterで実行）" onkeydown="ivSearchKey(event)">
   <button type="button" id="iv-search-go" onclick="ivSearch()">検索</button>

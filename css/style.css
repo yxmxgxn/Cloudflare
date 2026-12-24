@@ -941,9 +941,13 @@ table {
   font-size: 16px !important;
 }
 
-/* スマホでは見出しのh1を一回り小さくして、2行に収める */
-header h1 {
-  font-size: 22px;
+/* スマホでは見出しを小さくして、h1をできるだけ1行に収める(本文の16pxより小さくはしない) */
+h1 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+h2 {
+  font-size: 17px;
 }
 }
 
