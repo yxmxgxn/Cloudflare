@@ -8,10 +8,16 @@
 <main>
   このHPの更新履歴です。更新日時と内部リンク、また修正内容を掲載しています。※軽微な修正やデータ追加は省略しています。
   <dl>
+  <dt>2026/12/24</dt>
+  <dd><a href="https://podcast.karin-archive.com/" target="_blank">ハロプロ Podcast 検索</a>を公開</dd>
   <dt>2026/12/23</dt>
-  <dd><a href="/JuiceJuice/more-mi-collab">Juice=Juice 盛れ！ミ・アモーレ コラボ踊ってみた</a>のまとめを追加</dd>
+  <dd><a href="/JuiceJuice/more-mi-collab">Juice=Juice 盛れ！ミ・アモーレ コラボ踊ってみた</a>のページを追加</dd>
   <dt>2026/12/13</dt>
   <dd><a href="/HelloYouTube/hellosnscheck">ハロー！SNSチェック</a>のページを追加</dd>
+  <dt>2026/12/04</dt>
+  <dd><a href="https://tiktok.karin-archive.com/" target="_blank">ハロプロ TikTok検索</a>を公開</dd>
+  <dt>2026/11/27</dt>
+  <dd><a href="https://rss.karin-archive.com/" target="_blank">ハロプロ RSS</a>を公開</dd>
   <dt>2026/11/12</dt>
   <dd><a href="/common/about">このサイトについて</a>のページを追加</dd>
   <dt>2026/11/12</dt>
@@ -19,9 +25,9 @@
   <dt>2026/11/10</dt>
   <dd><a href="/hello-kenshusei-blog">ハロプロ研修生ブログ</a>の目次のページを追加</dd>
   <dt>2026/11/10</dt>
-  <dd><a href="/instagram/karin-mesinging">宮本佳林 歌ってみた・踊ってみた</a>のまとめを追加</dd>
+  <dd><a href="/instagram/karin-mesinging">宮本佳林 歌ってみた・踊ってみた</a>のページを追加</dd>
   <dt>2026/10/14</dt>
-  <dd><a href="https://ameblo.karin-archive.com/" target="_blank">ハロプロ アメブロ検索</a>のページを追加</dd>
+  <dd><a href="https://ameblo.karin-archive.com/" target="_blank">ハロプロ アメブロ検索</a>を公開</dd>
   <dt>2026/10/09</dt>
   <dd><a href="/hello-fanclubtour">ファンクラブツアー</a>のページを追加</dd>
   <dt>2026/10/01</dt>
