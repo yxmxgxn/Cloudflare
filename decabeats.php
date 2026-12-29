@@ -243,6 +243,20 @@ $dc_videos = [
     'start' => 338,
   ],
   [
+    'title' => '『ワッチャ☆フューチャー』レコーディング',
+    'date' => '2026年4月10日',
+    'url' => 'https://www.youtube.com/watch?v=bj1x9zEyk58&t=323s',
+    'id' => 'bj1x9zEyk58',
+    // 再生開始位置(秒)。URLの &t=323s にあたるもの
+    'start' => 323,
+  ],
+  [
+    'title' => '『ワッチャ☆フューチャー』インタビュー動画',
+    'date' => '2026年3月10日',
+    'url' => 'https://www.youtube.com/watch?v=sF0NMli86OY',
+    'id' => 'sF0NMli86OY',
+  ],
+  [
     'title' => 'TOKYO GX ACTION MUSEUM オープニングセレモニー（岡村美波＆弓桁朱琴）',
     'date' => '2026年7月25日',
     'url' => 'https://www.youtube.com/watch?v=dV5VtOv5p5U',
