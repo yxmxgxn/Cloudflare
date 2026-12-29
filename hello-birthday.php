@@ -31,7 +31,7 @@
     <li><a href="/Birthday/yuko_nakazawa-birth">中澤裕子</a></li>
     <li><a href="/Birthday/natsumi_abe-birth">安倍なつみ</a></li>
     <li><a href="/Birthday/kei_yasuda-birth">保田圭</a></li>
-    <li><a href="/Birthday/mari_yaguch-birth">矢口真里</a></li>
+    <li><a href="/Birthday/mari_yaguchi-birth">矢口真里</a></li>
     <li><a href="/Birthday/rika_ishikawa-birth">石川梨華</a></li>
     <li><a href="/Birthday/hitomi_yoshizawa-birth">吉澤ひとみ</a></li>
     <li><a href="/Birthday/nozomi_tsuji-birth">辻希美</a></li>
@@ -63,7 +63,7 @@
     <li><a href="/Birthday/rio_sakurai-birth">櫻井梨央</a></li>
     <li><a href="/Birthday/haruka_inoue-birth">井上春華</a></li>
     <li><a href="/Birthday/ako_yumigeta-birth">弓桁朱琴</a></li>
-    <li><a href="/Birthday/meisa_sugihara">杉原明紗</a></li>
+    <li><a href="/Birthday/meisa_sugihara-birth">杉原明紗</a></li>
   </ul>
   <h2 id="g-melon">メロン記念日</h2>
   <ul class="member-list">
@@ -72,7 +72,7 @@
   <h2 id="g-berryz">Berryz工房</h2>
   <ul class="member-list">
     <li><a href="/Birthday/saki_shimizu-birth">清水佐紀</a></li>
-    <li><a href="/Birthday/momoko_tugunaga-birth">嗣永桃子</a></li>
+    <li><a href="/Birthday/momoko_tsugunaga-birth">嗣永桃子</a></li>
     <li><a href="/Birthday/chinami_tokunaga-birth">徳永千奈美</a></li>
     <li><a href="/Birthday/maasa_sudou-birth">須藤茉麻</a></li>
     <li><a href="/Birthday/miyabi_natsuyaki-birth">夏焼雅</a></li>
@@ -96,7 +96,7 @@
     <li><a href="/Birthday/rina_katsuta-birth">勝田里奈</a></li>
     <li><a href="/Birthday/meimi_tamura-birth">田村芽実</a></li>
     <li><a href="/Birthday/mizuki_murota-birth">室田瑞希</a></li>
-    <li><a href="/Birthday/aikwawa-birth">相川茉穂</a></li>
+    <li><a href="/Birthday/maho-aikwawa-birth">相川茉穂</a></li>
     <li><a href="/Birthday/rikako_sasaki-birth">佐々木莉佳子</a></li>
     <li><a href="/Birthday/moe_kamikokuryo-birth">上國料萌衣</a></li>
     <li><a href="/Birthday/momona_kasahara-birth">笠原桃奈</a></li>
@@ -134,7 +134,7 @@
   </ul>
   <h2 id="g-country">カントリー・ガールズ</h2>
   <ul class="member-list">
-    <li><a href="/Birthday/momoko_tugunaga-birth">嗣永桃子</a></li>
+    <li><a href="/Birthday/momoko_tsugunaga-birth">嗣永桃子</a></li>
     <li><a href="/Birthday/risa_yamaki-birth">山木梨沙</a></li>
     <li><a href="/Birthday/manaka_inaba-birth">稲場愛香</a></li>
     <li><a href="/Birthday/chisaki_morito-birth">森戸知沙希</a></li>
@@ -149,7 +149,7 @@
     <li><a href="/Birthday/minami_nomura-birth">野村みな美</a></li>
     <li><a href="/Birthday/rena_ogawa-birth">小川麗奈</a></li>
     <li><a href="/Birthday/ayano_hamaura-birth">浜浦彩乃</a></li>
-    <li><a href="/Birthday/sakura_wada-birth">和田桜子</a></li>
+    <li><a href="/Birthday/sakurako_wada-birth">和田桜子</a></li>
     <li><a href="/Birthday/natsumi_taguchi-birth">田口夏実</a></li>
     <li><a href="/Birthday/rei_inoue-birth">井上玲音</a></li>
   </ul>
