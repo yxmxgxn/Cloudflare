@@ -251,7 +251,7 @@ $dc_videos = [
     'start' => 323,
   ],
   [
-    'title' => '『ワッチャ☆フューチャー』インタビュー動画',
+    'title' => 'MV公開＆楽曲配信リリース インタビュー',
     'date' => '2026年3月10日',
     'url' => 'https://www.youtube.com/watch?v=sF0NMli86OY',
     'id' => 'sF0NMli86OY',
