@@ -87,6 +87,7 @@
     <li><a href="/Birthday/chisato_okai-birth">岡井千聖</a></li>
     <li><a href="/Birthday/mai_hagiwara-birth">萩原舞</a></li>
   </ul>
+  <h2 id="g-mano"><a href="/Birthday/erina_mano-birth">真野恵里菜</a></h2>
   <h2 id="g-angerme">アンジュルム / スマイレージ</h2>
   <ul class="member-list">
     <li><a href="/Birthday/ayaka_wada-birth">和田彩花</a></li>
@@ -131,6 +132,7 @@
     <li><a href="/Birthday/sakura_ishiyama-birth">石山咲良</a></li>
     <li><a href="/Birthday/akari_endo-birth">遠藤彩加里</a></li>
     <li><a href="/Birthday/mifu_kawashima-birth">川嶋美楓</a></li>
+    <li><a href="/Birthday/niina_hayashi-birth">林仁愛</a></li>
   </ul>
   <h2 id="g-country">カントリー・ガールズ</h2>
   <ul class="member-list">
