@@ -232,6 +232,25 @@
 <tr><td>2026年1月15日</td><td>19:30</td><td>石田亜佑美ファンクラブイベント2026冬～あゆにばーすでぃ～</td><td>せたがやイーグレットホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%9B%E3%81%9F%E3%81%8C%E3%82%84%E3%82%A4%E3%83%BC%E3%82%B0%E3%83%AC%E3%83%83%E3%83%88%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/23207" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
+30歳（2027年）
+<table class="birthday-table">
+<thead>
+<tr>
+<th>日付</th>
+<th>開演</th>
+<th>イベント名</th>
+<th>会場</th>
+<th>都道府県</th>
+<th>セットリスト</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td>2027年1月23日</td><td>15:10</td><td>石田亜佑美バースデーイベント2027～AYUFES'30～</td><td>仙台PIT</td><td>宮城県</td><td></td></tr>
+<tr><td>2027年1月23日</td><td>17:20</td><td>石田亜佑美バースデーイベント2027～AYUFES'30～</td><td>仙台PIT</td><td>宮城県</td><td></td></tr>
+<tr class="row-even"><td>2027年2月8日</td><td>17:40</td><td>石田亜佑美バースデーイベント2027～AYUFES'30～</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr><td>2027年2月8日</td><td>19:50</td><td>石田亜佑美バースデーイベント2027～AYUFES'30～</td><td>スタァライト劇場（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%82%A1%E3%83%A9%E3%82%A4%E3%83%88%E5%8A%87%E5%A0%B4%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+</tbody>
+</table>
 
 </main>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/Generated/birthday_generated.php'; ?>

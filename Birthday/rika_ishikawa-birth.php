@@ -165,6 +165,23 @@
 <tr><td>2026年1月17日</td><td>16:30</td><td>石川梨華バースデーイベント2026～Love Revolution 41♡</td><td>渋谷シダックスカルチャーホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7%E3%82%B7%E3%83%80%E3%83%83%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3%E3%83%BC%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td><a href="https://hp-setlist.com/stage/26813" target="_blank">Tomoko（セットリスト）</a></td></tr>
 </tbody>
 </table>
+42歳（2027年）
+<table class="birthday-table">
+<thead>
+<tr>
+<th>日付</th>
+<th>開演</th>
+<th>イベント名</th>
+<th>会場</th>
+<th>都道府県</th>
+<th>セットリスト</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td>2027年1月23日</td><td>14:00</td><td>石川梨華バースデーイベント～Happy Birthday ふぉーてぃーとぅー！！～</td><td>渋谷シダックスカルチャーホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7%E3%82%B7%E3%83%80%E3%83%83%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3%E3%83%BC%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+<tr><td>2027年1月23日</td><td>16:30</td><td>石川梨華バースデーイベント～Happy Birthday ふぉーてぃーとぅー！！～</td><td>渋谷シダックスカルチャーホール（<a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%8B%E8%B0%B7%E3%82%B7%E3%83%80%E3%83%83%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3%E3%83%BC%E3%83%9B%E3%83%BC%E3%83%AB%20%E6%9D%B1%E4%BA%AC%E9%83%BD" target="_blank">地図</a>）</td><td>東京都</td><td></td></tr>
+</tbody>
+</table>
 
 </main>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/Generated/birthday_generated.php'; ?>
