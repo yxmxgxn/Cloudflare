@@ -19,6 +19,11 @@ VENUE_CSV_URL = (
     "https://docs.google.com/spreadsheets/d/e/2PACX-1vQSRqxK38hOeau3jVUZ0faqKs7ce-iTi9EWo7Xx3U9gNe2J7rrWUJE2HDLwYouYF-6XrDSLU-cDpPMr/pub?gid=639197751&single=true&output=csv"
 )
 
+# メンバーマスター(別スプレッドシート): Member,Yomigana,Group(generate_hellocover.py などと同じマスター)
+MASTER_URL = (
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7zVX-GcZhARaYFCFwkoKvtapNqcG3aZ8EwEE87VxPSpMGBRk-Wca3EVkcX9hEh4MX0CVY4G6m68SE/pub?gid=0&single=true&output=csv"
+)
+
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent  # Python/ の親 = リポジトリルート
@@ -47,6 +52,23 @@ def fetch_venue_maps(url: str) -> dict[str, str]:
         vid, url_map = r[i_id].strip(), r[i_map].strip()
         if vid and url_map:
             table[vid] = url_map
+    return table
+
+def fetch_yomigana(url: str) -> dict[str, str]:
+    """メンバーマスターから 名前 -> よみがな の対応表を作る。"""
+    rows = fetch_csv(url)
+    headers = [h.strip() for h in rows[0]]
+    for c in ("Member", "Yomigana"):
+        if c not in headers:
+            raise SystemExit(f"メンバーマスターに必要な列がありません: {c}（列: {headers}）")
+    i_name, i_yomi = headers.index("Member"), headers.index("Yomigana")
+    table = {}
+    for r in rows[1:]:
+        if len(r) <= max(i_name, i_yomi):
+            continue
+        name, yomi = r[i_name].strip(), r[i_yomi].strip()
+        if name and yomi:
+            table[name] = yomi
     return table
 
 def escape_html(s: str) -> str:
@@ -185,9 +207,11 @@ def build_table(label: str, group_list: list[dict]) -> str:
         f"</tbody>\n</table>"
     )
 
-def build_php(member_name: str, events: list[dict], generated_date: str) -> str:
+def build_php(member_name: str, yomi: str, events: list[dict], generated_date: str) -> str:
     title       = f"{member_name}バースデーイベントまとめ"
-    description = f"{member_name}さんのこれまでのバースデーイベントの開催日時・会場をまとめました。セットリストが非公式サイト「Tomoko」に公開されていたものはリンクしています。"
+    # よみがなはタイトル・見出しに入れず、説明文と description だけに添える
+    who         = f"{member_name}（{yomi}）" if yomi else member_name
+    description = f"{who}さんのこれまでのバースデーイベントの開催日時・会場をまとめました。セットリストが非公式サイト「Tomoko」に公開されていたものはリンクしています。"
     birthday    = get_birthday(events)
     sections    = build_sections(events)
     valid_count = sum(1 for ev in events if ev.get("date", "").strip())
@@ -202,7 +226,7 @@ def build_php(member_name: str, events: list[dict], generated_date: str) -> str:
         f'<main>\n'
         f'<p class="site-title"><a href="/hello-birthday">メンバー一覧に戻る</a></p>\n'
         f'<h1>{escape_html(member_name)}バースデーイベント会場まとめ</h1>\n'
-        f'<p>{escape_html(member_name)}さん{f"（{escape_html(format_date(birthday))}生まれ）" if birthday else ""}のこれまでのバースデーイベントをまとめました。'
+        f'<p>{escape_html(who)}さん{f"（{escape_html(format_date(birthday))}生まれ）" if birthday else ""}のこれまでのバースデーイベントをまとめました。'
         f'非公式サイトのハロプロセトリ検索システム「ToMoKo」にてセットリストが公開されていたものはリンクを貼っています。</p>\n'
         f'{sections}\n\n'
         f'</main>\n'
@@ -224,6 +248,7 @@ def main():
         raise SystemExit(f"CSVに必要な列がありません: {missing}（列: {headers}）")
 
     venue_maps = fetch_venue_maps(VENUE_CSV_URL)
+    yomigana = fetch_yomigana(MASTER_URL)
 
     # (php_name, member_name) でグループ化
     member_events: dict[tuple, list[dict]] = defaultdict(list)
@@ -244,12 +269,16 @@ def main():
     total_members = len(member_events)
     print(f"{total_members}名分のデータを検出、ページ生成中...")
 
+    missing_yomi = sorted({n for _, n in member_events if n not in yomigana})
+    if missing_yomi:
+        print(f"よみがなマスターに無い名前(よみなしで生成): {', '.join(missing_yomi)}")
+
     for (php_name, member_name), events in sorted(member_events.items()):
         # テスト用：宮本佳林のみ
         # if php_name != "karin_miyamoto-birth":
         #    continue
         filename = OUTPUT_DIR / f"{php_name}.php"
-        php      = build_php(member_name, events, today)
+        php      = build_php(member_name, yomigana.get(member_name, ""), events, today)
 
         with open(filename, "w", encoding="utf-8") as f:
             f.write(php)
