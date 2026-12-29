@@ -147,6 +147,10 @@ grep -rl --include='*.html' --include='*.xml' --include='*.txt' -F "$OLD_URL" "$
   # 誕生日ページのslug変更(しばらくの間だけ転送。.htaccess と同じ内容)
   echo "/Birthday/aikwawa-birth /Birthday/maho-aikawa-birth 301"
   echo "/Birthday/aikwawa-birth.php /Birthday/maho-aikawa-birth 301"
+  echo "/Birthday/maho-aikwawa-birth /Birthday/maho-aikawa-birth 301"
+  echo "/Birthday/maho-aikwawa-birth.php /Birthday/maho-aikawa-birth 301"
+  echo "/Birthday/maho-aikawawa-birth /Birthday/maho-aikawa-birth 301"
+  echo "/Birthday/maho-aikawawa-birth.php /Birthday/maho-aikawa-birth 301"
   echo "/Birthday/mari_yaguch-birth /Birthday/mari_yaguchi-birth 301"
   echo "/Birthday/mari_yaguch-birth.php /Birthday/mari_yaguchi-birth 301"
   echo "/Birthday/sakura_wada-birth /Birthday/sakurako_wada-birth 301"
