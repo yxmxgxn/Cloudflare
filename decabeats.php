@@ -282,7 +282,8 @@ $dc_dotchicchi = [
    'offshots' => [['2026-11-18', '2122978236271673725'], ['2026-11-19', '2123386071207862732'], ['2026-11-26', '2125887305458340050']]],
   ['title' => '#6 江端妃咲×米村姫良々', 'url' => 'https://www.youtube.com/watch?v=DtfVcphXcjg',
    'credit' => '撮影協力', 'place' => 'タッカンマリ食堂', 'place_url' => 'https://ggsd000.gorp.jp/',
-   'offshots' => [['2026-12-02', '2128049918371901673'], ['2026-12-03', '2128464534918856958']]],
+   'offshots' => [['2026-12-02', '2128049918371901673'], ['2026-12-03', '2128464534918856958'], ['2026-12-11', '2131180703425638747']]],
+  ['title' => 'DECA!BEAT総集編', 'url' => 'https://www.youtube.com/watch?v=x2mGnff0Cio'],
 ];
 
 // J-WAVEのPodcast「offの日、どっちっち？」(2回で終了)
@@ -476,6 +477,12 @@ function dc_jdate(string $ymd): string {
     return "{$y}年{$m}月{$d}日";
 }
 
+/** 2026-12-03 → 12月3日 */
+function dc_mdate(string $ymd): string {
+    [, $m, $d] = array_map('intval', explode('-', $ymd));
+    return "{$m}月{$d}日";
+}
+
 /** 下部の公式リンク: URLからアイコンを決める */
 function dc_sns_icon(string $url): string {
     if (str_contains($url, 'tiktok.com'))    return icon('tiktok-brand', 'ic ic-20');
@@ -622,8 +629,9 @@ function dc_x_embed(string $label, array $tw): string {
           <p><a href="<?= dc_h($v['url']) ?>" target="_blank"><?= icon('youtube-brand', 'ic ic-20') ?>YouTubeで見る</a></p>
           <?php if (!empty($v['offshots'])): ?>
           <ul class="dc-card-shots">
+            <li class="dc-card-shots-head">Xオフショット</li>
             <?php foreach ($v['offshots'] as $o): ?>
-            <li><a href="<?= dc_h('https://x.com/' . DC_X_ACCOUNT . '/status/' . $o[1]) ?>" target="_blank"><?= icon('x', 'ic ic-20') ?>オフショット（<?= dc_h(dc_jdate($o[0])) ?>）</a></li>
+            <li><a href="<?= dc_h('https://x.com/' . DC_X_ACCOUNT . '/status/' . $o[1]) ?>" target="_blank"><?= icon('x', 'ic ic-20') ?><?= dc_h(dc_mdate($o[0])) ?></a></li>
             <?php endforeach; ?>
           </ul>
           <?php endif; ?>
