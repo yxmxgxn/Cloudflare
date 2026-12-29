@@ -404,6 +404,10 @@ $dc_sns = [
     'title' => 'DECA!BEATといっしょに！デカボミッション vol.1 | プラチナマップ',
     'url' => 'https://platinumaps.jp/d/deca-beat',
   ],
+  [
+    'title' => 'DECA!BEATの断熱大作戦',
+    'url' => 'https://platinumaps.jp/d/decabeat-dannetsu',
+  ],
 ];
 
 // Xの埋め込み用マークアップ(ツイートID => 公式の <blockquote>)。
@@ -459,6 +463,8 @@ const DC_TIKTOK_ACCOUNT = 'decarbo46';
 const DC_YT_CHANNEL_URL = 'https://www.youtube.com/@decarbo46';
 /** デカボミッション vol.1 のマップ(各メンバーのミッションは ?spot= で開く) */
 const DC_MISSION_URL = 'https://platinumaps.jp/d/deca-beat';
+/** 断熱大作戦のマップ(vol.1とはURLが別。各アクションは ?spot= で開く) */
+const DC_INSUL_URL = 'https://platinumaps.jp/d/decabeat-dannetsu';
 
 /**
  * Xにセンシティブ判定をかけられたポスト(埋め込みAPIが TweetTombstone を返す)。
@@ -559,9 +565,9 @@ function dc_x_embed(string $label, array $tw): string {
       <p class="dc-meta"><span><?= dc_h($m['group']) ?></span><span>デカビートフレンズ：<?= dc_h($m['friend']) ?>（<?= dc_h($m['friend_en']) ?>）</span></p>
       <p class="dc-action">MY「デカボ」アクション：<?= dc_h($m['action']) ?></p>
       <p class="dc-mission-head">デカボミッションvol.1</p>
-      <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['spot']) ?>" target="_blank"><?= dc_h($m['mission']) ?>（デカボスコア<?= dc_h($m['score']) ?>％）</a></p>
+      <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?spot=' . $m['spot']) ?>" target="_blank"><?= dc_h($m['mission']) ?>（デカボスコア<?= dc_h($m['score']) ?>％）</a></p>
       <p class="dc-mission-head">断熱大作戦</p>
-      <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['insul_spot']) ?>" target="_blank"><?= dc_h($m['insul']) ?></a></p>
+      <p class="dc-mission"><a href="<?= dc_h(DC_INSUL_URL . '?spot=' . $m['insul_spot']) ?>" target="_blank"><?= dc_h($m['insul']) ?></a></p>
       <?php // 埋め込み6枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
       <div class="dc-deck">
         <div class="dc-deck-tabs" role="tablist">
