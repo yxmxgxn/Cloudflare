@@ -187,6 +187,7 @@
     <li><a href="/Birthday/miyo_hirai-birth">平井美葉</a></li>
     <li><a href="/Birthday/honoka_kobayashi-birth">小林萌花</a></li>
     <li><a href="/Birthday/utano_satoyoshi-birth">里吉うたの</a></li>
+    <li><a href="/Birthday/hana_kojima-birth">小島はな</a></li>
   </ul>
   <h2 id="g-ocha">OCHA NORMA</h2>
   <ul class="member-list">
