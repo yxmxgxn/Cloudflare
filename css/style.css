@@ -3939,3 +3939,53 @@ a.iv-stats-row:hover {
 .iv-member-chip:hover { border-color: var(--accent); }
 .iv-member-n { margin-left: 4px; font-size: .75em; opacity: .7; font-variant-numeric: tabular-nums; }
 .ks-comment { font-size: 14px; color: #444; }
+
+/* ハロ！ステ 四字熟語コーナー */
+.yoji-card .yoji-head {
+  font-size: 14px;
+  margin: 0;
+}
+
+.yoji-card .yoji-date {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.yoji-card .yoji-pair {
+  font-size: 13px;
+  color: #444;
+  margin: 0;
+}
+
+.yoji-card .yoji-role {
+  margin-right: 3px;
+  font-size: 11px;
+  color: #666;
+}
+
+.yoji-card .yoji-sep {
+  margin: 0 6px;
+  color: #999;
+}
+
+/* 四字熟語だけ明朝体。Noto Serif JP はページ側で読み込む */
+.yoji-card .yoji-words {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #eee;
+  font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', 'MS PMincho', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.yoji-card .yoji-words li {
+  padding: 2px 0;
+  margin-bottom: 0;
+}
+
+.yoji-card .ic {
+  margin-right: 4px;
+}

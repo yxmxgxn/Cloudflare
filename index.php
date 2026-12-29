@@ -240,6 +240,10 @@
         <a class="index-link" href="/HelloYouTube/oneplusone"><?= icon('youtube-brand', 'ic ic-20') ?>ONE PLUS ONE・One on One まとめ</a>
         <p class="index-desc">ハロプロメンバーが二人でパフォーマンスするデュオ企画「ONE PLUS ONE」「COVERS -One on One-」の曲・組み合わせ・動画のまとめです</p>
       </div>
+      <div class="card index-card">
+        <a class="index-link" href="/HelloYouTube/yojijukugo"><?= icon('youtube-brand', 'ic ic-20') ?>ハロ！ステ 四字熟語コーナーまとめ</a>
+        <p class="index-desc">ハロ！ステの「四字熟語」コーナーで出題された四字熟語を、先生・生徒・動画・Weblioのリンクつきでまとめました</p>
+      </div>
     </div>
   </section>
 
