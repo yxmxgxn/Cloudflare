@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-29T15:43:36.282594+00:00 -->
+<!-- generated: 2026-12-29T15:44:16.396331+00:00 -->
 <option value="秋葉原店">秋葉原店（90）</option>
 <option value="大阪店">大阪店（81）</option>
 <option value="配信のみ">配信のみ（33）</option>
