@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-23T06:39:27.071128+00:00 -->
+<!-- generated: 2026-12-29T15:40:46.016519+00:00 -->
 <option value="相川茉穂" data-group="アンジュルム">相川茉穂</option>
 <option value="秋山眞緒" data-group="つばきファクトリー">秋山眞緒</option>
 <option value="浅倉樹々" data-group="つばきファクトリー">浅倉樹々</option>
@@ -129,6 +129,7 @@
 <option value="藤井梨央" data-group="こぶしファクトリー">藤井梨央</option>
 <option value="藤本美貴" data-group="モーニング娘。">藤本美貴</option>
 <option value="船木結" data-group="カントリー・ガールズ|アンジュルム">船木結</option>
+<option value="平家みちよ" data-group="">平家みちよ</option>
 <option value="前田こころ" data-group="BEYOOOOONDS">前田こころ</option>
 <option value="前田憂佳" data-group="スマイレージ">前田憂佳</option>
 <option value="牧野真莉愛" data-group="モーニング娘。">牧野真莉愛</option>
