@@ -403,6 +403,20 @@ $dc_posts = [
   ],
 ];
 
+// 『ワッチャ☆フューチャー』の音源(配信・販売)。表示もこの順
+// [サービス名, URL, アイコン名(common/icons.json)]。moraとレコチョクはブランドアイコンがないので disc
+$dc_listen = [
+  ['NexTone.Link',   'https://nex-tone.link/A00213892', 'nextone-brand'],
+  ['Apple Music',    'https://music.apple.com/jp/album/1880619983', 'apple-music-brand'],
+  ['Spotify',        'https://open.spotify.com/intl-ja/album/6agn9GAoBKLe38QUSV5ZxM', 'spotify-brand'],
+  ['Amazon Music',   'https://music.amazon.co.jp/albums/B0GQX9SQZ3', 'amazon-music-brand'],
+  ['YouTube Music',  'https://music.youtube.com/playlist?list=OLAK5uy_lmLGMNkQUG2ACKK8DhQuQAeglNfGaEpL0', 'youtube-brand'],
+  ['LINE MUSIC',     'https://music.line.me/webapp/album/mb00000000051486b8', 'line-music-brand'],
+  ['AWA',            'https://s.awa.fm/album/17c3715e5a7d29fb0620', 'awa-brand'],
+  ['mora',           'https://mora.jp/package/43000030/UFDL-1581-HR/', 'disc'],
+  ['レコチョク',      'https://recochoku.jp/album/A2006197793', 'disc'],
+];
+
 $dc_sns = [
   [
     'title' => '公式プロフィール',
@@ -713,6 +727,17 @@ function dc_x_embed(string $label, array $tw): string {
         <?php endforeach; ?>
       </ul>
       <button type="button" class="dc-carousel-next" aria-label="次のフレンズ">›</button>
+    </div>
+  </section>
+
+  <!-- 音源 -->
+  <section class="dc-section" id="listen">
+    <h2>『ワッチャ☆フューチャー』の音源</h2>
+    <p>配信・販売サービスごとのリンクです。</p>
+    <div class="dc-listen">
+      <?php foreach ($dc_listen as $l): ?>
+      <a class="dc-listen-btn" href="<?= dc_h($l[1]) ?>" target="_blank"><?= icon($l[2], 'ic ic-20') ?><?= dc_h($l[0]) ?></a>
+      <?php endforeach; ?>
     </div>
   </section>
 
