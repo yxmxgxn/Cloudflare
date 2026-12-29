@@ -558,7 +558,7 @@ function dc_x_embed(string $label, array $tw): string {
       <?php // 埋め込み6枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
       <div class="dc-deck">
         <div class="dc-deck-tabs" role="tablist">
-          <?php foreach (['紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no'], '必殺技ビジュアル', '必殺技ビジュアル②'] as $i => $label): ?>
+          <?php foreach (['紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no'], '必殺技ビジュアル', '必殺技ビジュアル（イラスト）'] as $i => $label): ?>
           <button type="button" role="tab" data-card="<?= $i ?>"><?= dc_h($label) ?></button>
           <?php endforeach; ?>
         </div>
@@ -573,7 +573,7 @@ function dc_x_embed(string $label, array $tw): string {
               '') ?>
         <?= dc_x_embed('お披露目前の#デカビート だーれだ！' . $m['dareda_no'], $m['dareda']) ?>
         <?= dc_x_embed('必殺技ビジュアル', $m['finisher']) ?>
-        <?= dc_x_embed('必殺技ビジュアル②', $m['finisher2']) ?>
+        <?= dc_x_embed('必殺技ビジュアル（イラスト）', $m['finisher2']) ?>
         </div>
         <div class="dc-deck-nav">
           <button type="button" class="dc-deck-prev" aria-label="前のカード">‹</button>
