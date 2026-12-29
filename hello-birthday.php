@@ -47,7 +47,7 @@
     <li><a href="/Birthday/kanon_suzuki-birth">鈴木香音</a></li>
     <li><a href="/Birthday/haruna_iikubo-birth">飯窪春菜</a></li>
     <li><a href="/Birthday/ayumi_ishida-birth">石田亜佑美</a></li>
-    <li><a href="/Birthday/masaki_satou-birth">佐藤優樹</a></li>
+    <li><a href="/Birthday/masaki_sato-birth">佐藤優樹</a></li>
     <li><a href="/Birthday/haruka_kudo-birth">工藤遥</a></li>
     <li><a href="/Birthday/sakura_oda-birth">小田さくら</a></li>
     <li><a href="/Birthday/haruna_ogata-birth">尾形春水</a></li>
@@ -74,7 +74,7 @@
     <li><a href="/Birthday/saki_shimizu-birth">清水佐紀</a></li>
     <li><a href="/Birthday/momoko_tsugunaga-birth">嗣永桃子</a></li>
     <li><a href="/Birthday/chinami_tokunaga-birth">徳永千奈美</a></li>
-    <li><a href="/Birthday/maasa_sudou-birth">須藤茉麻</a></li>
+    <li><a href="/Birthday/maasa_sudo-birth">須藤茉麻</a></li>
     <li><a href="/Birthday/miyabi_natsuyaki-birth">夏焼雅</a></li>
     <li><a href="/Birthday/yurina_kumai-birth">熊井友理奈</a></li>
     <li><a href="/Birthday/risako_sugaya-birth">菅谷梨沙子</a></li>
