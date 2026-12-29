@@ -243,6 +243,12 @@ $dc_videos = [
     'start' => 338,
   ],
   [
+    'title' => 'TOKYO GX ACTION MUSEUM オープニングセレモニー（岡村美波＆弓桁朱琴）',
+    'date' => '2026年7月25日',
+    'url' => 'https://www.youtube.com/watch?v=dV5VtOv5p5U',
+    'id' => 'dV5VtOv5p5U',
+  ],
+  [
     'title' => 'TOKYO GX ACTION イベント・ダンプラ動画撮影の裏側',
     'date' => '2026年9月10日',
     'url' => 'https://www.youtube.com/watch?v=83LCma6C8xs',
