@@ -36,6 +36,7 @@ $dc_members = [
     'insul' => 'ACTION#07 【超★断熱リフォーム!!】断熱リフォームを調べよう・相談しよう',
     'insul_spot' => '721928',
     'finisher' => ['2133124990879101078', '2026-12-16'],
+    'finisher2' => ['2137383144768815561', '2026-12-28', 'KankyoDecokatsu'],
     'intro' => ['2028410164597129579', '2026-03-02'],
     'visual' => ['2095088783930876210', '2026-09-02'],
     'tiktok' => '7611005836357356821',
@@ -62,6 +63,7 @@ $dc_members = [
     'insul' => 'ACTION#05 【窓際冷気カッター!!】厚手＆床まで届くカーテンにしよう',
     'insul_spot' => '721926',
     'finisher' => ['2132400217689620724', '2026-12-14'],
+    'finisher2' => ['2136386484630638956', '2026-12-25', 'KankyoDecokatsu'],
     'intro' => ['2028664238454243540', '2026-03-03'],
     'visual' => ['2095118103336153138', '2026-09-02'],
     'tiktok' => '7611469573522492692',
@@ -88,6 +90,7 @@ $dc_members = [
     'insul' => 'ACTION#02 【窓 超断熱シールド!!】窓に断熱シートを貼ろう',
     'insul_spot' => '721923',
     'finisher' => ['2130588277938016456', '2026-12-09'],
+    'finisher2' => ['2135299328591954150', '2026-12-22', 'KankyoDecokatsu'],
     'intro' => ['2029027249018855787', '2026-03-04'],
     'visual' => ['2095451311823278122', '2026-09-03'],
     'tiktok' => '7611752871318605077',
@@ -114,6 +117,7 @@ $dc_members = [
     'insul' => 'ACTION#06 【W窓バリア!!】内窓・窓交換などで家の断熱性を高めよう',
     'insul_spot' => '721927',
     'finisher' => ['2132762597837713827', '2026-12-15'],
+    'finisher2' => ['2137111268146442742', '2026-12-27', 'KankyoDecokatsu'],
     'intro' => ['2029400475767062546', '2026-03-05'],
     'visual' => ['2095478263816867999', '2026-09-03'],
     'tiktok' => '7612262625329597716',
@@ -140,6 +144,7 @@ $dc_members = [
     'insul' => 'ACTION#03 【絶対★すきま風ブロック!!】ドアや窓にすきまテープを貼ろう',
     'insul_spot' => '721924',
     'finisher' => ['2130950663404478479', '2026-12-10'],
+    'finisher2' => ['2135661716931580405', '2026-12-23', 'KankyoDecokatsu'],
     'intro' => ['2029765570149974086', '2026-03-06'],
     'visual' => ['2095791994874343640', '2026-09-04'],
     'tiktok' => '7612486397647244564',
@@ -166,6 +171,7 @@ $dc_members = [
     'insul' => 'ACTION#04 【足元断熱ガード!!】床にラグやマットを敷こう',
     'insul_spot' => '721925',
     'finisher' => ['2131313052981362716', '2026-12-11'],
+    'finisher2' => ['2136024118059507771', '2026-12-24', 'KankyoDecokatsu'],
     'intro' => ['2030124792330998166', '2026-03-07'],
     'visual' => ['2095840357263282534', '2026-09-04'],
     'tiktok' => '7612960023349628181',
@@ -192,6 +198,7 @@ $dc_members = [
     'insul' => 'ACTION#01 【光速ドア・窓クローズ!!】ドアや窓は開けたらすぐ閉めよう',
     'insul_spot' => '721922',
     'finisher' => ['2130225892085641414', '2026-12-08'],
+    'finisher2' => ['2134936943318417599', '2026-12-21', 'KankyoDecokatsu'],
     'intro' => ['2030509421403734220', '2026-03-08'],
     'visual' => ['2096155764264161518', '2026-09-05'],
     'tiktok' => '7613323791078329620',
@@ -497,7 +504,7 @@ function dc_embed(string $type, string $label, string $id, string $url, string $
 
 function dc_x_embed(string $label, array $tw): string {
     global $dc_tweet_html;
-    $url = 'https://x.com/' . DC_X_ACCOUNT . '/status/' . $tw[0];
+    $url = 'https://x.com/' . ($tw[2] ?? DC_X_ACCOUNT) . '/status/' . $tw[0];   // 3つ目は別アカウントのポスト
     $link = 'Xで見る（' . dc_jdate($tw[1]) . '）';
     if (in_array($tw[0], DC_NO_EMBED, true)) {
         return dc_embed('gone', $label, $tw[0], $url, $link, '', '',
@@ -548,10 +555,10 @@ function dc_x_embed(string $label, array $tw): string {
       <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['spot']) ?>" target="_blank"><?= dc_h($m['mission']) ?>（デカボスコア<?= dc_h($m['score']) ?>％）</a></p>
       <p class="dc-mission-head">断熱大作戦</p>
       <p class="dc-mission"><a href="<?= dc_h(DC_MISSION_URL . '?culture=ja&spot=' . $m['insul_spot']) ?>" target="_blank"><?= dc_h($m['insul']) ?></a></p>
-      <?php // 埋め込み5枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
+      <?php // 埋め込み6枚は一度に並べず、1枚ずつめくって見せる(表示した1枚だけ読み込む) ?>
       <div class="dc-deck">
         <div class="dc-deck-tabs" role="tablist">
-          <?php foreach (['紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no'], '必殺技ビジュアル'] as $i => $label): ?>
+          <?php foreach (['紹介ポスト', '新ビジュアル', '紹介TikTok', 'だーれだ' . $m['dareda_no'], '必殺技ビジュアル', '必殺技ビジュアル（イラスト）'] as $i => $label): ?>
           <button type="button" role="tab" data-card="<?= $i ?>"><?= dc_h($label) ?></button>
           <?php endforeach; ?>
         </div>
@@ -566,10 +573,11 @@ function dc_x_embed(string $label, array $tw): string {
               '') ?>
         <?= dc_x_embed('お披露目前の#デカビート だーれだ！' . $m['dareda_no'], $m['dareda']) ?>
         <?= dc_x_embed('必殺技ビジュアル', $m['finisher']) ?>
+        <?= dc_x_embed('必殺技ビジュアル（イラスト）', $m['finisher2']) ?>
         </div>
         <div class="dc-deck-nav">
           <button type="button" class="dc-deck-prev" aria-label="前のカード">‹</button>
-          <span class="dc-deck-count">1 / 5</span>
+          <span class="dc-deck-count">1 / 6</span>
           <button type="button" class="dc-deck-next" aria-label="次のカード">›</button>
         </div>
       </div>
