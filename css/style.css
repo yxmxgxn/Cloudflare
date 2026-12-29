@@ -3943,3 +3943,28 @@ a.iv-stats-row:hover {
 .iv-member-chip:hover { border-color: var(--accent); }
 .iv-member-n { margin-left: 4px; font-size: .75em; opacity: .7; font-variant-numeric: tabular-nums; }
 .ks-comment { font-size: 14px; color: #444; }
+
+/* 音源(配信・販売サービス)のボタン。幅が足りなければ折り返す */
+.dc-listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid #000;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+}
+
+.dc-listen-btn:hover {
+  background: #9CF48E;
+}
