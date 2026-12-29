@@ -3423,6 +3423,10 @@ a.iv-stats-row:hover {
   line-height: 1.9;
 }
 
+.dc-card-shots-head {
+  font-weight: bold;
+}
+
 .dc-card-shots a,
 .dc-card p a {
   display: inline-flex;
