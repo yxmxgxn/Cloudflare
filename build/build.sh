@@ -161,6 +161,10 @@ grep -rl --include='*.html' --include='*.xml' --include='*.txt' -F "$OLD_URL" "$
   echo "/Birthday/hana_kojima.php /Birthday/hana_kojima-birth 301"
   echo "/Birthday/meisa_sugihara /Birthday/meisa_sugihara-birth 301"
   echo "/Birthday/meisa_sugihara.php /Birthday/meisa_sugihara-birth 301"
+  echo "/Birthday/masaki_satou-birth /Birthday/masaki_sato-birth 301"
+  echo "/Birthday/masaki_satou-birth.php /Birthday/masaki_sato-birth 301"
+  echo "/Birthday/maasa_sudou-birth /Birthday/maasa_sudo-birth 301"
+  echo "/Birthday/maasa_sudou-birth.php /Birthday/maasa_sudo-birth 301"
   # 全ページ: .php付きURL → クリーンURL
   while IFS= read -r p; do
     echo "/$p.php /$p 301"
