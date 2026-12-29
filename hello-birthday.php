@@ -97,7 +97,7 @@
     <li><a href="/Birthday/rina_katsuta-birth">勝田里奈</a></li>
     <li><a href="/Birthday/meimi_tamura-birth">田村芽実</a></li>
     <li><a href="/Birthday/mizuki_murota-birth">室田瑞希</a></li>
-    <li><a href="/Birthday/maho-aikwawa-birth">相川茉穂</a></li>
+    <li><a href="/Birthday/maho-aikawa-birth">相川茉穂</a></li>
     <li><a href="/Birthday/rikako_sasaki-birth">佐々木莉佳子</a></li>
     <li><a href="/Birthday/moe_kamikokuryo-birth">上國料萌衣</a></li>
     <li><a href="/Birthday/momona_kasahara-birth">笠原桃奈</a></li>

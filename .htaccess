@@ -17,7 +17,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^karinsong\.php$        https://karin-archive.com/YouTube/karin-song      [R=301,L]
 
   # 誕生日ページのslug変更(しばらくの間だけ転送)
-  RewriteRule ^Birthday/aikwawa-birth(\.php)?/?$ https://karin-archive.com/Birthday/maho-aikwawa-birth [R=301,L]
+  RewriteRule ^Birthday/aikwawa-birth(\.php)?/?$ https://karin-archive.com/Birthday/maho-aikawa-birth [R=301,L]
   RewriteRule ^Birthday/mari_yaguch-birth(\.php)?/?$ https://karin-archive.com/Birthday/mari_yaguchi-birth [R=301,L]
   RewriteRule ^Birthday/sakura_wada-birth(\.php)?/?$ https://karin-archive.com/Birthday/sakurako_wada-birth [R=301,L]
   RewriteRule ^Birthday/momoko_tugunaga-birth(\.php)?/?$ https://karin-archive.com/Birthday/momoko_tsugunaga-birth [R=301,L]
