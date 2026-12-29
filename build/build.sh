@@ -112,7 +112,7 @@ grep -rl --include='*.html' --include='*.xml' --include='*.txt' -F "$OLD_URL" "$
 
 # ---- _redirects 生成 ----
 {
-  # 旧 .htaccess 由来のレガシーURL(移動後のパスに向ける)
+  # 旧サーバー(ロリポップ)時代のレガシーURL(移動後のパスに向ける)
   echo "/karinhello.php      /X/karin-hello        301"
   echo "/karinrec.php        /YouTube/karin-rec    301"
   echo "/karinvocalo.php     /X/karin-vocalo       301"
@@ -144,7 +144,7 @@ grep -rl --include='*.html' --include='*.xml' --include='*.txt' -F "$OLD_URL" "$
   # 外部サイトへ移転したツール(ページ本体はリポジトリから削除済み)
   echo "/Tool/post-context     https://tools.yxmxgxn.workers.dev/post-context/ 301"
   echo "/Tool/post-context.php https://tools.yxmxgxn.workers.dev/post-context/ 301"
-  # 誕生日ページのslug変更(しばらくの間だけ転送。.htaccess と同じ内容)
+  # 誕生日ページのslug変更(しばらくの間だけ転送)
   echo "/Birthday/aikwawa-birth /Birthday/maho-aikawa-birth 301"
   echo "/Birthday/aikwawa-birth.php /Birthday/maho-aikawa-birth 301"
   echo "/Birthday/maho-aikwawa-birth /Birthday/maho-aikawa-birth 301"
@@ -177,7 +177,7 @@ grep -rl --include='*.html' --include='*.xml' --include='*.txt' -F "$OLD_URL" "$
   done <<< "$pages"
 } > "$OUT/_redirects"
 
-# ---- _headers 生成(旧 .htaccess の Expires 設定を再現) ----
+# ---- _headers 生成(画像・CSSなどを1週間キャッシュ) ----
 cat > "$OUT/_headers" <<'EOF'
 /css/*
   Cache-Control: public, max-age=604800

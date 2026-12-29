@@ -1,5 +1,5 @@
 <?php
-// php -S 用ルーター。.htaccess のクリーンURLロジックを再現する。
+// php -S 用ルーター。本番と同じクリーンURL(拡張子なし)で配信する。
 // /foo → foo.php、/ や /dir/ → index.php、実在する静的ファイルはそのまま配信。
 
 $uri  = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
