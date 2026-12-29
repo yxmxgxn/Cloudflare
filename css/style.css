@@ -1011,6 +1011,7 @@ footer {
 
 #movies-controls select,
 #mc-controls select {
+  max-width: 100%;
   padding: 6px 10px;
   border: 1px solid #ccc;
   font-size: 14px;
