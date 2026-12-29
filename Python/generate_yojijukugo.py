@@ -124,7 +124,8 @@ def main():
     args = parser.parse_args()
 
     rows = [r for r in fetch_rows(args.csv) if val(r, "ハロ！ステ#")]
-    rows.sort(key=episode_no)  # 古い順
+    # 古い順。先生・生徒の形式になる前のMC回(#74)だけ特別枠として最後に置く
+    rows.sort(key=lambda r: (not (val(r, "先生") or val(r, "生徒")), episode_no(r)))
 
     body = "\n".join(build_card(r) for r in rows)
     OUTPUT_CARDS.parent.mkdir(parents=True, exist_ok=True)
