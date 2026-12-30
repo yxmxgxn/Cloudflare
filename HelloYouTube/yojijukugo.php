@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap">
 <main>
   <h1>ハロ！ステ 四字熟語コーナーまとめ</h1>
-  <p>2014年にハロ！ステで行われた「四字熟語」のコーナーの四字熟語をまとめました。<br>
+  <p>2014年から2016年にかけてハロ！ステで行われた「四字熟語」のコーナーの四字熟語をまとめました。<br>
   回の番号はコーナーの頭へ、四字熟語はWeblioの解説にリンクしています。</p>
 
   <div class="card-grid" id="yoji-cards">
