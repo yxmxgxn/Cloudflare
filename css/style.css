@@ -4030,10 +4030,11 @@ a.iv-stats-row:hover {
   --omoide-fill: #FB9B9C;
   --omoide-text: #EE7F7E;
   --omoide-line: #600000;
+  --omoide-cell: 84px; /* 1マスの一辺。文字は96px基準の比率なので、小さくするほどキツキツになる */
   border-collapse: collapse;
   table-layout: fixed;
-  width: 100%;
-  min-width: 780px; /* これより狭い画面は横スクロール */
+  width: max-content;
+  margin-left: auto; /* 右寄せ。狭い画面ははみ出して横スクロール */
   background: var(--omoide-fill);
   border: 3px solid var(--omoide-line);
   font-family: Meiryo, 'メイリオ', 'Noto Sans JP', sans-serif;
@@ -4041,18 +4042,17 @@ a.iv-stats-row:hover {
 }
 
 .omoide-table td {
-  width: 10%;
+  width: var(--omoide-cell);
   padding: 0;
   border: 3px solid var(--omoide-line);
   background: var(--omoide-fill);
 }
 
-/* 1マスを正方形に。文字サイズはマス幅(cqw)に対する比率で決める */
+/* 1マスを正方形に */
 .omoide-box {
-  container-type: inline-size;
   position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
+  width: var(--omoide-cell);
+  height: var(--omoide-cell);
 }
 
 .omoide-cell {
@@ -4069,7 +4069,7 @@ a.iv-stats-row:hover {
   box-shadow: inset 0 0 0 2px #FFC0BB; /* 番組画面のマス内側の薄い線 */
   color: var(--omoide-text);
   font: inherit;
-  font-size: calc(var(--fs, 0.3) * 100cqw);
+  font-size: calc(var(--fs, 0.3) * 96px);
   line-height: 1.15;
   text-align: center;
   white-space: nowrap;
@@ -4120,14 +4120,33 @@ button.omoide-cell:focus-visible {
 
 .omoide-list {
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .omoide-list th,
 .omoide-list td {
-  padding: 6px 12px;
+  padding: 4px 8px;
   border: 1px solid #ddd;
   text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+/* キーワードは1回だけ折り返せる幅(Mr.Moonlight 〜愛のビッグバンド〜 が2行になる) */
+.omoide-list td:nth-child(2) {
+  width: 11em;
+  max-width: 11em;
+  white-space: normal;
+}
+
+/* メンバーは5文字+「・」ぐらいで折り返す(小田さくら・/森戸知沙希) */
+.omoide-list td:nth-child(3) {
+  width: 6.6em;
+  max-width: 6.6em;
+  white-space: normal;
+}
+
+.omoide-list .omoide-nm {
   white-space: nowrap;
 }
 

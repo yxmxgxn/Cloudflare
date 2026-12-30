@@ -158,6 +158,22 @@ def build_grid(by_kana: dict[str, dict]) -> str:
     return "\n".join(rows_html)
 
 
+def member_html(members: str) -> str:
+    """メンバー欄。「・」の後ろだけで折り返せるよう、名前ごとに折り返し禁止で包む。
+    長すぎる名前(モーニング娘。'18など)は包まず、列幅に合わせて折り返させる"""
+    names = [n.strip() for n in members.split("・") if n.strip()]
+    parts = [
+        f'<span class="omoide-nm">{esc(n)}</span>' if len(n) <= 6 else esc(n)
+        for n in names
+    ]
+    return "・<wbr>".join(parts)
+
+
+def keyword_html(keyword: str) -> str:
+    """キーワード欄。スペースの位置でだけ折り返せるようにする(Mr.Moonlight / 〜愛のビッグバンド〜 の2行)"""
+    return " ".join(f'<span class="omoide-nm">{esc(w)}</span>' for w in keyword.split())
+
+
 def build_list(rows: list[dict]) -> str:
     out = []
     for row in rows:
@@ -171,8 +187,8 @@ def build_list(rows: list[dict]) -> str:
         out.append(
             "<tr>"
             f"<td>{esc(val(row, '頭文字'))}</td>"
-            f"<td>{esc(val(row, 'キーワード'))}</td>"
-            f"<td>{esc(val(row, '選んだ人'))}</td>"
+            f"<td>{keyword_html(val(row, 'キーワード'))}</td>"
+            f"<td>{member_html(val(row, '選んだ人'))}</td>"
             f"<td>{link}</td>"
             "</tr>"
         )
