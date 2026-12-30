@@ -1,4 +1,4 @@
-<!-- generated: 2026-12-02T14:25:31.475747+00:00 -->
+<!-- generated: 2026-12-30T23:56:45.847643+00:00 -->
 <option value="SF">SF</option>
 <option value="アクション">アクション</option>
 <option value="アニメ">アニメ</option>
