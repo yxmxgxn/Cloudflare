@@ -88,14 +88,19 @@ def build_pair(row: dict) -> str:
 def build_words(row: dict) -> str:
     items = []
     for n in ("1", "2"):
-        word, url = val(row, f"四字熟語{n}"), val(row, f"辞書{n}")
+        word, url, yomi = val(row, f"四字熟語{n}"), val(row, f"辞書{n}"), val(row, f"読み{n}")
         if not word:
             continue
         if url:
-            items.append(f'<li><a href="{esc(url)}" target="_blank">{esc(word)}</a></li>')
+            link = f'<a href="{esc(url)}" target="_blank">{esc(word)}</a>'
         else:
             warn(f"#{episode_no(row)} の「{word}」に辞書リンクがありません", title="ハロステ四字熟語")
-            items.append(f"<li>{esc(word)}</li>")
+            link = esc(word)
+        if not yomi:
+            warn(f"#{episode_no(row)} の「{word}」に読みがありません", title="ハロステ四字熟語")
+        # 四字熟語（よみがな）。リンクは四字熟語だけにかける
+        reading = f'<span class="yoji-yomi">（{esc(yomi)}）</span>' if yomi else ""
+        items.append(f"<li>{link}{reading}</li>")
     return f'<ul class="yoji-words">{"".join(items)}</ul>'
 
 

@@ -4015,6 +4015,16 @@ a.iv-stats-row:hover {
   margin-bottom: 0;
 }
 
+/* よみがなは四字熟語より小さく、普通のフォントで */
+.yoji-card .yoji-yomi {
+  margin-left: 4px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #666;
+}
+
 .yoji-card .ic {
   margin-right: 4px;
 }
