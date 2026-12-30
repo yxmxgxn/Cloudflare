@@ -11,9 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap">
 <main>
   <h1>ハロ！ステ 四字熟語コーナーまとめ</h1>
-  <p>ハロ！ステの「四字熟語」コーナーで取り上げられた四字熟語を、放送回ごとにまとめました。<br>
-  回の番号（ハロステ#xxx）はコーナーの頭から再生できる動画へのリンク、四字熟語はWeblioの解説へのリンクです。<br>
-  1回に2つ出題された回は並べて載せています。</p>
+  <p>2014年にハロ！ステで行われた「四字熟語」のコーナーの四字熟語をまとめました。<br>
+  回の番号はコーナーの頭へ、四字熟語はWeblioの解説にリンクしています。</p>
 
   <div class="card-grid" id="yoji-cards">
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/Spreadsheet/yojijukugo_cards.php'; ?>
