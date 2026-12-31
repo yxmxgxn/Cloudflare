@@ -8,6 +8,7 @@
   include $_SERVER['DOCUMENT_ROOT'] . '/common/header.php';
 ?>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@700&display=swap">
 <main>
   <h1>ハロ！ステ 思い出ディクショナリーまとめ</h1>
   <p>「思い出ディクショナリー」は、20年にわたるモーニング娘。の歴史をまとめた辞書を、モーニング娘。OGとモーニング娘。'18のリレーで作るコーナーです。<br>

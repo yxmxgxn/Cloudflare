@@ -4047,7 +4047,8 @@ a.iv-stats-row:hover {
   margin-left: auto; /* 右寄せ。狭い画面ははみ出して横スクロール */
   background: var(--omoide-fill);
   border: 3px solid var(--omoide-line);
-  font-family: Meiryo, 'メイリオ', 'Noto Sans JP', sans-serif;
+  /* 番組の表はメイリオ。Webでは使えないので、近い見た目の BIZ UDPゴシック を読み込む */
+  font-family: 'BIZ UDPGothic', Meiryo, 'メイリオ', 'Noto Sans JP', sans-serif;
   font-weight: bold;
 }
 
@@ -4070,9 +4071,9 @@ a.iv-stats-row:hover {
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-start; /* 左寄せ(上下は中央) */
+  justify-content: center; /* 文字組み全体はマスの中央、1行ずつは左寄せ(text-align) */
   margin: 0;
-  padding: 0 0 0 3px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
