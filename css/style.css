@@ -4029,6 +4029,10 @@ a.iv-stats-row:hover {
   margin-right: 4px;
 }
 
+.yoji-book {
+  margin-top: 24px;
+}
+
 /* ハロ！ステ 思い出ディクショナリー
    50音表は番組の画面を再現する(メイリオ・太字。色は番組画面から取った値)。表以外は普通のフォント */
 .omoide-scroll {
