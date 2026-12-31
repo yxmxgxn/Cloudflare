@@ -4070,9 +4070,9 @@ a.iv-stats-row:hover {
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* 左寄せ(上下は中央) */
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 3px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -4081,7 +4081,7 @@ a.iv-stats-row:hover {
   font: inherit;
   font-size: calc(var(--fs, 0.3) * 96px);
   line-height: 1.15;
-  text-align: center;
+  text-align: left;
   white-space: nowrap;
 }
 
