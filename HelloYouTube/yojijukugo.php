@@ -17,5 +17,7 @@
   <div class="card-grid" id="yoji-cards">
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/Spreadsheet/yojijukugo_cards.php'; ?>
   </div>
+
+  <p class="yoji-book">このコーナーは、2016年3月19日に書籍「<a href="https://helloproject.com/release/4754/" target="_blank">ハロプロまるわかり四字熟語</a>」（オデッセー出版）として1冊の本にもなっています。</p>
 </main>
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/common/footer.php'; ?>

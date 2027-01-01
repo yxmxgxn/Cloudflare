@@ -4029,6 +4029,10 @@ a.iv-stats-row:hover {
   margin-right: 4px;
 }
 
+.yoji-book {
+  margin-top: 24px;
+}
+
 /* ハロ！ステ 思い出ディクショナリー
    50音表は番組の画面を再現する(メイリオ・太字。色は番組画面から取った値)。表以外は普通のフォント */
 .omoide-scroll {
@@ -4047,7 +4051,8 @@ a.iv-stats-row:hover {
   margin-left: auto; /* 右寄せ。狭い画面ははみ出して横スクロール */
   background: var(--omoide-fill);
   border: 3px solid var(--omoide-line);
-  font-family: Meiryo, 'メイリオ', 'Noto Sans JP', sans-serif;
+  /* 番組の表はメイリオ。Webでは使えないので、近い見た目の BIZ UDPゴシック を読み込む */
+  font-family: 'BIZ UDPGothic', Meiryo, 'メイリオ', 'Noto Sans JP', sans-serif;
   font-weight: bold;
 }
 
@@ -4070,7 +4075,7 @@ a.iv-stats-row:hover {
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: center; /* 文字組み全体はマスの中央、1行ずつは左寄せ(text-align) */
   margin: 0;
   padding: 0;
   border: 0;
@@ -4081,7 +4086,7 @@ a.iv-stats-row:hover {
   font: inherit;
   font-size: calc(var(--fs, 0.3) * 96px);
   line-height: 1.15;
-  text-align: center;
+  text-align: left;
   white-space: nowrap;
 }
 
